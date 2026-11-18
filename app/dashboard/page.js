@@ -126,7 +126,9 @@ export default function OrderHubDashboard() {
         fetch(`${API_BASE}/operations/status`, {
           headers: { "X-API-Key": API_KEY },
         }).then((r) => r.json()),
-        fetch(`${API_BASE}/poller/status`).then((r) => r.json()),
+        fetch(`${API_BASE}/poller/status`, {
+          headers: { "X-API-Key": API_KEY },
+        }).then((r) => r.json()),
       ]);
       if (st && !st.detail) setStoreStatus(st);
       if (poller) setPollerStatus(poller);
@@ -207,7 +209,7 @@ export default function OrderHubDashboard() {
     try {
       await fetch(`${API_BASE}/demo/new-order`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { ...authHeaders, "Content-Type": "application/json" },
         body: JSON.stringify({
           platform: ["shopee_food", "gofood", "offline"][
             Math.floor(Math.random() * 3)

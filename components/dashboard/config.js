@@ -3,11 +3,9 @@ import { Bell, ChefHat, CheckCircle2, Check, XCircle } from "lucide-react";
 export const API_BASE =
   process.env.NEXT_PUBLIC_ORDER_HUB_URL || "http://localhost:8000";
 export const API_KEY =
-  process.env.NEXT_PUBLIC_ORDER_HUB_KEY ||
-  "whub_eo1WPn-sYVUHTR4qPFJjR-V_EBSHKaW_";
+  process.env.NEXT_PUBLIC_ORDER_HUB_KEY || "";
 export const DEVICE_KEY =
-  process.env.NEXT_PUBLIC_ORDER_HUB_DEVICE_KEY ||
-  "wdev_R4Sj8AC5V6f8wG3IdHYCKCSuPb3wAuHR";
+  process.env.NEXT_PUBLIC_ORDER_HUB_DEVICE_KEY || "";
 
 export const fmtIDR = (n) =>
   new Intl.NumberFormat("id-ID", {
