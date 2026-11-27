@@ -27,9 +27,6 @@ const fmt = ['avif', 'webp'] as const;
 <Base title={title} description={description} home>
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
-    <svg class="hero-shape" viewBox="0 0 616 720" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="currentColor" d="M175.9 0H616v720H115.9C15.9 650-34.1 530 25.9 430c60-100-20-190 10-285C60.9 70 105.9 20 175.9 0Z" />
-    </svg>
     <div class="wrap hero-grid">
       <div class="hero-text">
         <h1 id="hero-title">Rajanya <em>iwak asli</em></h1>
@@ -48,6 +45,11 @@ const fmt = ['avif', 'webp'] as const;
         </ul>
       </div>
       <div class="hero-visual">
+        <!-- Blob dan piring di kolom yang sama supaya posisinya selalu sesuai desain -->
+        <svg class="hero-shape" viewBox="0 0 616 720" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="currentColor" d="M175.9 0H616v720H115.9C15.9 650-34.1 530 25.9 430c60-100-20-190 10-285C60.9 70 105.9 20 175.9 0Z" />
+        </svg>
+        <div class="plate-box">
         <Picture
           class="plate"
           src={heroPlate}
@@ -60,6 +62,7 @@ const fmt = ['avif', 'webp'] as const;
           fetchpriority="high"
         />
         <p class="sticker"><strong>Paket Sikok</strong><span>4 pempek untuk 1 orang &nbsp;·&nbsp; <b>Rp15.000</b></span></p>
+        </div>
       </div>
     </div>
   </section>

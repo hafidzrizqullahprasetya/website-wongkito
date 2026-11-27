@@ -236,10 +236,11 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 .hero-visual .plate {
   position: absolute; left: -1.7%; top: 3%; width: 103.4%; height: auto;
 }
+/* Miring searah jarum jam seperti di desain (sama arahnya dengan pita). */
 .sticker {
   position: absolute; right: 16px; bottom: 12px;
   background: var(--krem); border-radius: 14px; padding: 12px 16px;
-  transform: rotate(-3deg);
+  transform: rotate(3deg);
   box-shadow: 0 12px 28px rgba(42, 26, 23, .2);
 }
 .sticker strong { display: block; font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; color: var(--maroon); font-size: 1.25rem; line-height: 1.25; }
@@ -266,19 +267,24 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 }
 @media (min-width: 1100px) {
   .hero { min-height: 720px; }
-  .hero-shape {
-    display: block; position: absolute; top: 0; right: 0; height: 100%;
-    width: max(42.8vw, calc(50vw - 96px)); color: var(--maroon);
-  }
   .hero-grid {
     position: relative; min-height: 720px; padding: 0;
     display: grid; grid-template-columns: minmax(0, 616fr) minmax(0, 640fr); gap: 24px; align-items: center;
   }
   .hero-text { order: 0; }
   .hero-visual { order: 1; background: none; border-radius: 0; aspect-ratio: auto; height: 720px; }
-  .hero-visual .plate { left: 0; top: 110px; width: 100%; }
-  /* Di atas area maroon kanan bawah: lepas dari kolom teks dan tidak menutupi makanan. */
-  .sticker { right: 24px; bottom: 64px; padding: 16px 22px; border-radius: 16px; }
+  /* Blob, bidang maroon ke tepi kanan layar, dan piring sama-sama menempel ke kolom visual
+     (desain 1440: kolom 640px, blob mulai 104px dari kiri kolom, piring top 110px). */
+  .hero-visual::before {
+    content: ''; position: absolute; top: 0; bottom: 0; left: 50%;
+    right: calc((min(100vw - 2 * var(--gutter), var(--wrap)) - 100vw) / 2);
+    background: var(--maroon);
+  }
+  .hero-shape { display: block; position: absolute; top: 0; left: 16.25%; width: 96.25%; height: 100%; color: var(--maroon); }
+  .plate-box { position: absolute; left: 0; top: 110px; width: 100%; aspect-ratio: 1280 / 1040; }
+  .hero-visual .plate { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* Menempel di tepi kanan bawah piring, sebagian di atas blob. */
+  .sticker { right: 3%; bottom: 5%; padding: 16px 22px; border-radius: 16px; }
   .sticker strong { font-size: 1.5rem; }
   .sticker span { margin-top: 4px; }
   .hero h1 { margin-bottom: 32px; }
@@ -297,7 +303,8 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 .pita-band {
   width: calc(100% + 80px); margin-left: -40px;
   background: var(--maroon); color: var(--krem);
-  transform: rotate(-2deg);
+  /* Turun ke kanan seperti desain (FigCraft -2° = searah jarum jam). */
+  transform: rotate(2deg);
   height: 40px; display: flex; align-items: center; overflow: hidden;
 }
 .marquee { display: flex; width: max-content; }
@@ -306,10 +313,8 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   font-size: 1.125rem; white-space: pre; padding-right: 0;
 }
 @media (min-width: 1100px) {
-  /* Pita naik menutupi tepi bawah bentuk maroon hero: tanpa irisan krem di antara keduanya.
-     Garis krem atas-bawah memisahkan pita dari bentuk maroon di belakangnya. */
-  .pita { height: 112px; margin-top: -2.4vw; z-index: 1; overflow-x: clip; overflow-y: visible; }
-  .pita-band { height: 68px; border-block: 4px solid var(--krem); box-sizing: border-box; }
+  .pita { height: 112px; overflow-x: clip; overflow-y: visible; }
+  .pita-band { height: 60px; }
   .marquee p { font-size: 1.625rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
