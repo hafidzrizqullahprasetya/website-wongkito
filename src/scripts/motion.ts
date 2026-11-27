@@ -200,58 +200,59 @@ function menuPager() {
   render();
 }
 
-// Gelembung "Ada pertanyaan?" di samping tombol WA: muncul setelah 3 detik atau setelah
-// melewati hero, bisa ditutup (diingat selama sesi). Tanpa JS hanya tombolnya yang tampil.
-function waBubble() {
+// Tombol WA melayang dan gelembung "Ada pertanyaan?".
+// - Tombol menyingkir selama ada elemen interaktif di pojok kanan bawah, dan di layar < 1100px
+//   juga selama hero masih di atas (sama di portrait dan landscape).
+// - Gelembung tampil sekali per sesi: setelah 3 detik atau lewat hero, saat tombol terlihat.
+//   Hilang sendiri setelah 7 detik, saat pengguna menggulir lagi, atau saat ditutup.
+function waFloat() {
+  const float = document.querySelector<HTMLElement>('.wa-float');
   const bubble = document.getElementById('wa-bubble');
-  if (!bubble) return;
+  if (!float || !bubble || !('IntersectionObserver' in window)) return;
   const KEY = 'wk-wa-bubble-closed';
+  let done = false;
   try {
-    if (sessionStorage.getItem(KEY) === '1') return;
+    done = sessionStorage.getItem(KEY) === '1';
   } catch {}
+  const narrow = matchMedia('(max-width: 1099px)');
   const hero = document.querySelector<HTMLElement>('.hero');
-  const limit = hero ? hero.offsetTop + hero.offsetHeight : innerHeight / 2;
-  const show = () => {
-    clearTimeout(timer);
-    removeEventListener('scroll', onScroll);
-    bubble.hidden = false;
-    bubble.classList.add('is-in');
-    bubble.parentElement?.classList.add('is-ping');
-    refreshTuck();
-  };
-  const onScroll = () => {
-    if (scrollY > limit) show();
-  };
-  const timer = setTimeout(show, 3000);
-  addEventListener('scroll', onScroll, { passive: true });
-  bubble.querySelector('button')?.addEventListener('click', () => {
+  const heroEnd = () => (hero ? hero.offsetTop + hero.offsetHeight * 0.6 : 0);
+  const rights = new Map<Element, number>();
+  let ready = false;
+  let idle = true; // gelembung hanya muncul saat pengguna berhenti menggulir
+  let idleTimer = 0;
+  let shownAt = -1;
+  let hideTimer = 0;
+
+  const dismiss = () => {
+    if (bubble.hidden && shownAt < 0) return;
     bubble.hidden = true;
-    refreshTuck();
+    shownAt = -1;
+    clearTimeout(hideTimer);
+    done = true;
     try {
       sessionStorage.setItem(KEY, '1');
     } catch {}
-    bubble.parentElement?.querySelector<HTMLElement>('.wa-fab')?.focus();
-  });
-}
-
-// Tombol WA menyingkir selama ada tombol halaman di area pojok kanan bawah,
-// supaya CTA lebar penuh di layar sempit tidak tertutup.
-let refreshTuck = () => {};
-function waTuck() {
-  const float = document.querySelector<HTMLElement>('.wa-float');
-  if (!float || !('IntersectionObserver' in window)) return;
-  const bubble = document.getElementById('wa-bubble');
-  const targets = document.querySelectorAll<HTMLElement>('main .btn, main .chip, main button, footer .btn');
-  // Tombol yang sedang berada di pita bawah layar, dengan tepi kanannya (tidak berubah saat scroll vertikal).
-  const rights = new Map<Element, number>();
-  let io: IntersectionObserver | null = null;
-  refreshTuck = () => {
-    const f = float.getBoundingClientRect();
-    const left = bubble && !bubble.hidden ? Math.min(f.left, bubble.getBoundingClientRect().left) : f.left;
-    let hit = false;
-    for (const r of rights.values()) if (r > left - 8) hit = true;
-    float.classList.toggle('is-tucked', hit);
   };
+  const update = () => {
+    const f = float.getBoundingClientRect();
+    const left = bubble.hidden ? f.left : Math.min(f.left, bubble.getBoundingClientRect().left);
+    let tucked = narrow.matches && scrollY < heroEnd();
+    for (const r of rights.values()) if (r > left - 8) tucked = true;
+    float.classList.toggle('is-tucked', tucked);
+    if (tucked) {
+      if (!bubble.hidden) dismiss();
+    } else if (ready && idle && !done && bubble.hidden) {
+      bubble.hidden = false;
+      bubble.classList.add('is-in');
+      float.classList.add('is-ping');
+      shownAt = scrollY;
+      hideTimer = window.setTimeout(dismiss, 7000);
+      update();
+    }
+  };
+
+  let io: IntersectionObserver | null = null;
   const setup = () => {
     io?.disconnect();
     rights.clear();
@@ -262,11 +263,11 @@ function waTuck() {
           if (e.isIntersecting) rights.set(e.target, e.boundingClientRect.right);
           else rights.delete(e.target);
         }
-        refreshTuck();
+        update();
       },
       { rootMargin: `-${Math.max(innerHeight - band, 0)}px 0px 0px 0px` },
     );
-    targets.forEach((t) => io!.observe(t));
+    document.querySelectorAll('main a, main button, main summary, main .chip, footer a').forEach((t) => io!.observe(t));
   };
   setup();
   let t = 0;
@@ -274,6 +275,30 @@ function waTuck() {
     clearTimeout(t);
     t = window.setTimeout(setup, 200);
   });
+  addEventListener(
+    'scroll',
+    () => {
+      if (shownAt >= 0 && Math.abs(scrollY - shownAt) > 80) dismiss();
+      if (!ready && hero && scrollY > hero.offsetTop + hero.offsetHeight) ready = true;
+      idle = false;
+      clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        idle = true;
+        update();
+      }, 900);
+      update();
+    },
+    { passive: true },
+  );
+  setTimeout(() => {
+    ready = true;
+    update();
+  }, 3000);
+  bubble.querySelector('button')?.addEventListener('click', () => {
+    dismiss();
+    float.querySelector<HTMLElement>('.wa-fab')?.focus();
+  });
+  update();
 }
 
 // Lightbox slide panduan brand (dialog bawaan: Escape menutup, fokus kembali ke slide).
@@ -297,8 +322,7 @@ function lightbox() {
 function init() {
   anchors();
   lightbox();
-  waBubble();
-  waTuck();
+  waFloat();
   menuPager();
   revealFallback();
   navSpy();

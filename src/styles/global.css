@@ -870,10 +870,8 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 @keyframes wa-in { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
 @keyframes wa-ping { from { transform: scale(1); opacity: .7; } to { transform: scale(1.6); opacity: 0; } }
 @media (forced-colors: active) { .wa-fab { border-color: ButtonText; } }
-/* Ruang di ujung halaman supaya tombol footer yang lebar penuh tidak tertutup tombol WA. */
-@media (max-width: 1099px) {
-  .footer { padding-bottom: calc(32px + 72px + env(safe-area-inset-bottom, 0px)); }
-}
+/* Ruang aman di ujung halaman: konten terakhir footer tidak pernah berada di bawah tombol WA. */
+.footer { padding-bottom: calc(32px + 88px + env(safe-area-inset-bottom, 0px)) !important; }
 
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) and (max-width: 1099px) {
