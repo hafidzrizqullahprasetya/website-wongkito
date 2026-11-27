@@ -12,6 +12,8 @@ export const site = {
   phoneE164: '+62895423492186',
   instagram: '@pempekasli_wongkito',
   instagramUrl: 'https://www.instagram.com/pempekasli_wongkito/',
+  tiktokUrl: 'https://www.tiktok.com/@pempekasli_wongkito',
+  threadsUrl: 'https://www.threads.com/@pempekasli_wongkito',
   addressShort: 'Jl. Yudistira No. 8A, Maguwoharjo',
   addressFull:
     'Jl. Yudistira No. 8A, Gondangan, RT 06 RW 50, Maguwoharjo, Depok, Sleman, DIY 55282',
