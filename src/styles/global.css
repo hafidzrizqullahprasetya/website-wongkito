@@ -310,11 +310,19 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .hero h1 em { white-space: nowrap; }
   .hero-lead { margin-bottom: 32px; }
   .hero-cta { margin-bottom: 32px; }
-  .facts { column-gap: 48px; flex-wrap: nowrap; }
+  /* 1100-1279: rating dan jam sebaris, Halal di bawah; mulai 1280 satu baris. Teks tidak pecah. */
+  .facts { display: grid; grid-template-columns: auto auto; justify-content: start; column-gap: 40px; }
+  .fact-halal { grid-column: 1 / -1; }
+  .fact > span, .fact-halal div > span, .fact strong { white-space: nowrap; }
   .fact strong { font-size: 1.625rem; }
   .fact > span, .fact-halal div > span { font-size: 0.875rem; margin-top: 4px; }
   .fact-halal { gap: 10px; }
   .fact-halal img { width: 31px; height: 54px; }
+}
+
+@media (min-width: 1280px) {
+  .facts { display: flex; flex-wrap: nowrap; column-gap: clamp(28px, 6.5vw - 55px, 48px); }
+  .fact-halal { grid-column: auto; }
 }
 
 /* ---------- Pita ---------- */
