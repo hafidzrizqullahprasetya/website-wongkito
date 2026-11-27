@@ -79,8 +79,7 @@ const fmt = ['avif', 'webp'] as const;
   <section class="menu-sec" id="menu" aria-labelledby="menu-title">
     <div class="wrap menu">
       <div class="menu-head reveal">
-        <h2 id="menu-title" class="h2">Menu andalan kami</h2>
-        <label class="btn btn-line btn-sq see-all see-all-top" for="f-semua">Lihat {menu.length} menu dan harga</label>
+        <h2 id="menu-title" class="h2">{categories.map((c) => <span class={`mt mt-${c.id}`}>{c.title}</span>)}</h2>
       </div>
       <fieldset class="filter">
         <legend class="sr-only">Saring menu menurut kategori</legend>
@@ -89,12 +88,11 @@ const fmt = ['avif', 'webp'] as const;
             {categories.map((c, i) => (
               <>
                 <input class="chip-input" type="radio" name="kategori" id={`f-${c.id}`} value={c.id} checked={i === 0} />
-                <label class="chip" for={`f-${c.id}`}>{c.label}</label>
+                <label class="chip" for={`f-${c.id}`}>{c.label}{c.id === 'semua' && <span class="chip-n">&nbsp;({menu.length})</span>}</label>
               </>
             ))}
-            <input class="chip-input" type="radio" name="kategori" id="f-semua" value="semua" />
           </div>
-          <p class="price-note">Harga di gerai. Tombol Pesan langsung ke WhatsApp.</p>
+          <p class="price-note">Harga untuk pesan langsung via WhatsApp atau ambil di dapur. Tombol Pesan langsung ke WhatsApp.</p>
         </div>
       </fieldset>
 
@@ -132,7 +130,6 @@ const fmt = ['avif', 'webp'] as const;
       </ul>
       <nav class="pager" aria-label="Halaman menu" data-pager hidden></nav>
       <p class="sr-only" aria-live="polite" data-pager-status></p>
-      <label class="btn btn-line btn-sq btn-lg see-all see-all-bottom" for="f-semua">Lihat {menu.length} menu dan harga</label>
     </div>
   </section>
 

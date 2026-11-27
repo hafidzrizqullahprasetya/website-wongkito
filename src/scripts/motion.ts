@@ -125,7 +125,7 @@ function slider() {
   );
 }
 
-// Pagination grid menu: 6 kartu per halaman (2 kolom ke atas), 5 di mobile.
+// Pagination grid menu: 6 kartu per halaman mulai 2 kolom; di mobile daftar biasa tanpa halaman.
 // Kategori Andalan tidak dipecah karena tata letaknya kartu unggulan + 4 kartu.
 function menuPager() {
   const menu = document.querySelector<HTMLElement>('.menu');
@@ -139,7 +139,7 @@ function menuPager() {
 
   const render = (fromPager = false) => {
     const cat = menu.querySelector<HTMLInputElement>('input[name="kategori"]:checked')?.value ?? 'andalan';
-    const size = wide.matches ? 6 : 5;
+    const size = wide.matches ? 6 : Infinity;
     const list = items.filter((el) => (el.dataset.cats ?? '').split(' ').includes(cat));
     const pages = cat === 'andalan' ? 1 : Math.ceil(list.length / size);
     page = Math.min(Math.max(page, 1), pages);

@@ -21,14 +21,16 @@ import pistel from '../assets/menu/pistel.png';
 import tekwan from '../assets/menu/tekwan.png';
 import telokKecik from '../assets/menu/telok-kecik.png';
 
-export type Category = 'andalan' | 'paket' | 'satuan' | 'berkuah' | 'cireng';
+export type Category = 'andalan' | 'paket' | 'satuan' | 'berkuah' | 'cireng' | 'semua';
 
-export const categories: { id: Category; label: string }[] = [
-  { id: 'andalan', label: 'Andalan' },
-  { id: 'paket', label: 'Paket' },
-  { id: 'satuan', label: 'Satuan' },
-  { id: 'berkuah', label: 'Berkuah' },
-  { id: 'cireng', label: 'Cireng' },
+// title: judul seksi saat kategori aktif (Andalan memakai judul dari desain).
+export const categories: { id: Category; label: string; title: string }[] = [
+  { id: 'andalan', label: 'Andalan', title: 'Menu andalan kami' },
+  { id: 'paket', label: 'Paket', title: 'Paket pempek' },
+  { id: 'satuan', label: 'Satuan', title: 'Pempek satuan' },
+  { id: 'berkuah', label: 'Berkuah', title: 'Menu berkuah' },
+  { id: 'cireng', label: 'Cireng', title: 'Cireng' },
+  { id: 'semua', label: 'Semua', title: 'Semua menu dan harga' },
 ];
 
 export interface MenuItem {
