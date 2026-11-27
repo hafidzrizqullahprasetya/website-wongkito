@@ -1,0 +1,92 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site, SITE_URL, waLink, waText, rupiah } from '../data/site';
+import { categories, menu, type Category } from '../data/menu';
+
+const title = `Menu dan harga pempek di Maguwoharjo, Sleman · ${site.name}`;
+const description =
+  'Daftar 21 menu Pempek Asli Wong Kito dan harganya: paket pempek, pempek satuan, tekwan, model tahu, dan cireng. Pesan via WhatsApp, Maguwoharjo, Sleman.';
+
+const fmt = ['avif', 'webp'] as const;
+// Tiap menu masuk ke satu kelompok saja: kategori pertamanya selain Andalan.
+const groupIds: Category[] = ['paket', 'satuan', 'berkuah', 'cireng'];
+const groups = groupIds.map((id) => ({
+  id,
+  label: categories.find((c) => c.id === id)!.label,
+  title: categories.find((c) => c.id === id)!.title,
+  items: menu.filter((m) => m.cats.find((c) => c !== 'andalan') === id),
+}));
+
+const itemDesc = (m: (typeof menu)[number]) => (m.isi ? `Isi ${m.isi} pempek: ${m.desc.charAt(0).toLowerCase() + m.desc.slice(1)}` : m.desc);
+
+const menuLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  '@id': `${SITE_URL}/menu#menu`,
+  name: `Menu ${site.name}`,
+  url: `${SITE_URL}/menu`,
+  inLanguage: 'id',
+  hasMenuSection: groups.map((g) => ({
+    '@type': 'MenuSection',
+    name: g.title,
+    url: `${SITE_URL}/menu#${g.id}`,
+    hasMenuItem: g.items.map((m) => ({
+      '@type': 'MenuItem',
+      name: m.name,
+      description: m.unit ? `${itemDesc(m)}, harga per ${m.unit}` : itemDesc(m),
+      offers: { '@type': 'Offer', price: m.price, priceCurrency: 'IDR' },
+    })),
+  })),
+};
+---
+<Base title={title} description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(menuLd)} />
+  <section class="sec menu-page" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="menu-page-head">
+        <h1 id="menu-title" class="h2">Menu pempek <em>dan harga</em></h1>
+        <p class="lead">Semua {menu.length} menu dari dapur kami di Maguwoharjo, Sleman. Harga untuk pesan langsung via WhatsApp atau ambil di dapur. Tombol Pesan langsung ke WhatsApp.</p>
+      </div>
+      <nav class="menu-jump" aria-label="Kategori menu">
+        <ul class="chips">
+          {groups.map((g) => <li><a class="chip" href={`#${g.id}`}>{g.label}<span class="chip-n">&nbsp;({g.items.length})</span></a></li>)}
+        </ul>
+      </nav>
+
+      {groups.map((g) => (
+        <section class="menu-group" id={g.id} aria-labelledby={`judul-${g.id}`}>
+          <h2 id={`judul-${g.id}`}>{g.title}</h2>
+          <ul class="menu-grid">
+            {g.items.map((m) => (
+              <li class="card">
+                <div class="photo">
+                  <Picture src={m.image} formats={fmt} fallbackFormat="webp" widths={[120, 200, 300]} sizes="(min-width: 1100px) 144px, 100px" alt={m.name} />
+                </div>
+                <div class="txt">
+                  <div>
+                    <h3>{m.name}</h3>
+                    <p>{m.isi ? <><strong class="isi">Isi {m.isi} pempek: </strong>{m.desc.charAt(0).toLowerCase() + m.desc.slice(1)}</> : m.desc}</p>
+                  </div>
+                  <div class="row">
+                    <span class="price">{rupiah(m.price)}{m.unit && <span class="unit"> / {m.unit}</span>}</span>
+                    <a class="btn btn-line btn-sm" href={waLink(waText.item(m.name))} rel="noopener" target="_blank" aria-label={`Pesan ${m.name} lewat WhatsApp`}>+ Pesan</a>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+
+      <div class="menu-page-foot">
+        <p>Lebih suka lewat aplikasi? Kami juga ada di ShopeeFood dan GoFood. Untuk stok di rumah, lihat <a href="/#frozen">pempek frozen</a>; untuk arisan atau rapat kantor, lihat <a href="/#acara">tampah acara</a>.</p>
+        <div class="btns">
+          <a class="btn btn-solid" href={site.links.shopeeFood} rel="noopener" target="_blank">Buka ShopeeFood</a>
+          <a class="btn btn-solid" href={site.links.goFood} rel="noopener" target="_blank">Buka GoFood</a>
+          <a class="btn btn-line" href={waLink(waText.pesan)} rel="noopener" target="_blank" aria-label="Chat WhatsApp untuk pesan diantar atau ambil di dapur">Chat WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
