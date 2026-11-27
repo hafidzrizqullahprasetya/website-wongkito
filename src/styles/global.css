@@ -238,6 +238,8 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 .hero-visual {
   order: -1;
   position: relative; border-radius: 24px; background: var(--maroon);
+  /* Lebar eksplisit: Safari menyempitkan kotak lewat aspect-ratio saat max-height aktif. */
+  width: 100%;
   aspect-ratio: 350 / 330;
   /* Foto tidak boleh mendorong judul dan tombol pesan keluar dari layar pertama. */
   max-height: 36svh;
