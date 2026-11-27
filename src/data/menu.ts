@@ -24,13 +24,14 @@ import telokKecik from '../assets/menu/telok-kecik.png';
 export type Category = 'andalan' | 'paket' | 'satuan' | 'berkuah' | 'cireng' | 'semua';
 
 // title: judul seksi saat kategori aktif (Andalan memakai judul dari desain).
-export const categories: { id: Category; label: string; title: string }[] = [
+// short: judul di layar < 640px supaya tetap satu baris dan chip tidak bergeser.
+export const categories: { id: Category; label: string; title: string; short?: string }[] = [
   { id: 'andalan', label: 'Andalan', title: 'Menu andalan kami' },
   { id: 'paket', label: 'Paket', title: 'Paket pempek' },
   { id: 'satuan', label: 'Satuan', title: 'Pempek satuan' },
   { id: 'berkuah', label: 'Berkuah', title: 'Menu berkuah' },
   { id: 'cireng', label: 'Cireng', title: 'Cireng' },
-  { id: 'semua', label: 'Semua', title: 'Semua menu dan harga' },
+  { id: 'semua', label: 'Semua', title: 'Semua menu dan harga', short: 'Semua menu' },
 ];
 
 export interface MenuItem {

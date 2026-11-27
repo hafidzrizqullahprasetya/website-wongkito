@@ -81,7 +81,7 @@ const fmt = ['avif', 'webp'] as const;
   <section class="menu-sec" id="menu" aria-labelledby="menu-title">
     <div class="wrap menu">
       <div class="menu-head reveal">
-        <h2 id="menu-title" class="h2">{categories.map((c) => <span class={`mt mt-${c.id}`}>{c.title}</span>)}</h2>
+        <h2 id="menu-title" class="h2">{categories.map((c) => <span class={`mt mt-${c.id}`}>{c.short ? <><span class="t-long">{c.title}</span><span class="t-short">{c.short}</span></> : c.title}</span>)}</h2>
       </div>
       <fieldset class="filter">
         <legend class="sr-only">Saring menu menurut kategori</legend>
