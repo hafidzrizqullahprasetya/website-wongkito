@@ -234,7 +234,7 @@ function waTuck() {
   const float = document.querySelector<HTMLElement>('.wa-float');
   if (!float || !('IntersectionObserver' in window)) return;
   const bubble = document.getElementById('wa-bubble');
-  const targets = document.querySelectorAll<HTMLElement>('main .btn, main .chip, footer .btn, .pager button');
+  const targets = document.querySelectorAll<HTMLElement>('main .btn, main .chip, main button, footer .btn');
   // Tombol yang sedang berada di pita bawah layar, dengan tepi kanannya (tidak berubah saat scroll vertikal).
   const rights = new Map<Element, number>();
   let io: IntersectionObserver | null = null;
