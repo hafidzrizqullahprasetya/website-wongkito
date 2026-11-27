@@ -1,0 +1,13 @@
+---
+import shopee from '../icons/shopee.svg?raw';
+import gojek from '../icons/gojek.svg?raw';
+import googlemaps from '../icons/googlemaps.svg?raw';
+import whatsapp from '../icons/whatsapp.svg?raw';
+
+const icons = { shopee, gojek, googlemaps, whatsapp } as const;
+interface Props { name: keyof typeof icons }
+const svg = icons[Astro.props.name]
+  .replace(/<title>.*?<\/title>/, '')
+  .replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+---
+<Fragment set:html={svg} />

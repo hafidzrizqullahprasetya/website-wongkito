@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import BrandSection from '../components/BrandSection.astro';
+import { site } from '../data/site';
+
+const title = `Logo dan panduan brand · ${site.name}`;
+const description =
+  'Logo resmi dan panduan brand Pempek Asli Wong Kito untuk mitra, reseller, media, dan driver ojol. Unduh file PNG supaya logo tidak pecah dan warnanya tetap benar.';
+---
+<Base title={title} description={description}>
+  <BrandSection asPage />
+</Base>

@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import logoUtama from '../assets/logos/logo-utama.png';
+import logoGelap from '../assets/logos/logo-latar-gelap.png';
+import logoBulat from '../assets/logos/logo-bulat.png';
+import logoKuning from '../assets/logos/logo-persegi-kuning.png';
+
+// Slide 02 dan 08 belum dipasang: isinya masih menyebut bahan yang tidak boleh diklaim.
+// Pasang lagi setelah slide di FigCraft diperbarui.
+const slideFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/slides/*.png', { eager: true });
+const slides = Object.entries(slideFiles)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, mod]) => ({ n: Number(path.match(/slide-(\d+)/)?.[1]), img: mod.default }));
+
+const slideAlt: Record<number, string> = {
+  1: 'Sampul panduan brand Pempek Asli Wong Kito',
+  3: 'Logo utama untuk latar terang dan latar gelap',
+  4: 'Varian logo untuk foto profil dan kemasan',
+  5: 'Ruang aman dan ukuran minimum logo',
+  6: 'Hal yang tidak boleh dilakukan pada logo',
+  7: 'Lima warna brand: krem, maroon, emas, tinta, dan garis',
+  9: 'Gaya foto menu di piring hijau motif daun',
+  10: 'Kanal resmi untuk mendapatkan logo',
+};
+
+const logos = [
+  { title: 'Logo utama', meta: 'PNG transparan, 2532 × 2050', img: logoUtama, file: '/unduh/logo-utama.png', dark: false },
+  { title: 'Logo latar gelap', meta: 'PNG transparan, 2532 × 2050', img: logoGelap, file: '/unduh/logo-latar-gelap.png', dark: true },
+  { title: 'Logo bulat', meta: 'PNG, 1080 × 1080', img: logoBulat, file: '/unduh/logo-bulat.png', dark: false },
+  { title: 'Logo persegi kuning', meta: 'PNG, 1080 × 1080', img: logoKuning, file: '/unduh/logo-persegi-kuning.png', dark: false },
+];
+
+interface Props { asPage?: boolean }
+const { asPage = false } = Astro.props;
+const H = asPage ? 'h1' : 'h2';
+const Sub = asPage ? 'h2' : 'h3';
+// Di halaman /brand seksi ini isi utama di atas lipatan: tampil langsung tanpa animasi masuk.
+const rv = asPage ? '' : 'reveal';
+const st = asPage ? '' : 'stagger';
+const pdfUrl: string | null = null; // PDF panduan menunggu versi tanpa klaim bahan
+---
+<section class="sec brand-sec" id="brand" aria-labelledby="brand-title">
+  <div class="wrap">
+    <div class:list={['brand-head', rv]}>
+      <div>
+        <H id="brand-title" class="h2">Logo dan <em>panduan brand</em></H>
+        <p class="lead">Untuk mitra, reseller, media, dan driver ojol. Pakai file dari halaman ini supaya logo tidak pecah dan warnanya tetap benar.</p>
+      </div>
+      <div class="brand-btns">
+        <a class="btn btn-solid btn-lg" href="/unduh/logo-pempek-asli-wong-kito.zip" download>Unduh semua logo (ZIP)</a>
+        {pdfUrl && <a class="btn btn-line btn-lg" href={pdfUrl} download>Unduh panduan PDF</a>}
+      </div>
+    </div>
+
+    <ul class:list={['logo-grid', st]}>
+      {logos.map((l, i) => (
+        <li class="logo-card" style={`--i:${i}`}>
+          <div class:list={['pv', { dark: l.dark }]}>
+            <Image src={l.img} alt={`Pratinjau ${l.title.toLowerCase()} Pempek Asli Wong Kito`} widths={[160, 240, 320, 440]} sizes="(min-width: 1100px) 220px, (min-width: 768px) 20vw, 40vw" />
+          </div>
+          <Sub>{l.title}</Sub>
+          <p class="meta">{l.meta}</p>
+          <a class="btn btn-line btn-sm" href={l.file} download aria-label={`Unduh PNG ${l.title.toLowerCase()}`}>Unduh PNG</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class:list={['slides-head', rv]}>
+      <div>
+        <Sub>Isi panduan brand</Sub>
+        <p>{slides.length} halaman. Geser untuk melihat semuanya.</p>
+      </div>
+      <div class="slide-nav">
+        <button type="button" data-slide="-1" aria-controls="slides" aria-label="Halaman sebelumnya">‹</button>
+        <button type="button" data-slide="1" aria-controls="slides" aria-label="Halaman berikutnya">›</button>
+      </div>
+    </div>
+    <ul class="slides" id="slides" tabindex="0" aria-label="Halaman panduan brand" data-lenis-prevent-wheel>
+      {slides.map((s) => (
+        <li>
+          <Image src={s.img} alt={slideAlt[s.n] ?? `Halaman ${s.n} panduan brand`} widths={[320, 448, 640, 896]} sizes="(min-width: 1100px) 448px, 78vw" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

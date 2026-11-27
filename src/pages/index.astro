@@ -1,0 +1,343 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import BrandSection from '../components/BrandSection.astro';
+import { site, waLink, waText, rupiah } from '../data/site';
+import { categories, menu } from '../data/menu';
+
+import heroPlate from '../assets/photos/hero-paket-sikok.png';
+import halal from '../assets/brand/logo-halal.png';
+import sikokPhoto from '../assets/photos/menu-paket-sikok.png';
+import caraPhoto from '../assets/photos/cara-pesan-frozen.jpg';
+import cukoPhoto from '../assets/photos/cuko-pempek.jpg';
+import frozenPhoto from '../assets/photos/frozen.jpg';
+import ruriPhoto from '../assets/photos/bu-ruri.jpg';
+import tekwanPhoto from '../assets/photos/cerita-tekwan.jpg';
+import tampahSmall from '../assets/photos/cerita-tampah.jpg';
+import tampahPhoto from '../assets/photos/tampah-acara.jpg';
+
+const title = `${site.name} · Pempek di Maguwoharjo, Sleman`;
+const description =
+  'Pempek ikan tenggiri dengan cuko pedas manis dari dapur kami di Maguwoharjo, Sleman. Lihat menu dan harga, pesan lewat ShopeeFood, GoFood, atau WhatsApp.';
+
+const pita = 'Pempek Palembang   ·   Ikan tenggiri   ·   Cuko pempek   ·   Tanpa pengawet   ·   ';
+const fmt = ['avif', 'webp'] as const;
+---
+<Base title={title} description={description} home>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero-shape" viewBox="0 0 616 720" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M175.9 0H616v720H115.9C15.9 650-34.1 530 25.9 430c60-100-20-190 10-285C60.9 70 105.9 20 175.9 0Z" />
+    </svg>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1 id="hero-title">Rajanya <em>iwak asli</em></h1>
+        <p class="hero-lead">Pempek ikan tenggiri dengan cuko pedas manis, dimasak di dapur kami di Maguwoharjo, Sleman.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid btn-lg" href={site.links.shopeeFood} rel="noopener" target="_blank">Pesan di ShopeeFood</a>
+          <a class="btn btn-line btn-lg" href={waLink(waText.frozen)} rel="noopener" target="_blank">Pesan frozen via WhatsApp</a>
+        </div>
+        <ul class="facts">
+          <li class="fact"><strong><span aria-hidden="true">★ </span><span data-count="4.8">4,8</span></strong><span>127 penilaian di ShopeeFood</span></li>
+          <li class="fact"><strong>{site.hours.label}</strong><span>buka setiap hari</span></li>
+          <li class="fact fact-halal">
+            <Image src={halal} alt="Logo Halal Indonesia" width={31} height={54} densities={[1, 2]} loading="eager" />
+            <div><strong>Halal</strong><span>sudah bersertifikat</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <Picture
+          class="plate"
+          src={heroPlate}
+          fallbackFormat="webp"
+          formats={fmt}
+          widths={[380, 560, 720, 960, 1280]}
+          sizes="(min-width: 1100px) 640px, (min-width: 768px) 88vw, calc(100vw - 28px)"
+          alt="Paket Sikok di piring hijau motif daun: lenjer, kapal selam medium, kulit, dan adaan disiram cuko"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <p class="sticker"><strong>Paket Sikok</strong><span>4 pempek untuk 1 orang &nbsp;·&nbsp; Rp15.000</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pita -->
+  <div class="pita" aria-hidden="true">
+    <div class="pita-band">
+      <div class="marquee"><p>{pita.repeat(2)}</p><p>{pita.repeat(2)}</p></div>
+    </div>
+  </div>
+  <p class="sr-only">Pempek Palembang. Ikan tenggiri. Cuko pempek. Tanpa pengawet.</p>
+
+  <!-- Menu -->
+  <section class="menu-sec" id="menu" aria-labelledby="menu-title">
+    <div class="wrap menu">
+      <div class="menu-head reveal">
+        <h2 id="menu-title" class="h2">Menu andalan kami</h2>
+        <label class="btn btn-line btn-sq see-all see-all-top" for="f-semua">Lihat {menu.length} menu dan harga</label>
+      </div>
+      <fieldset class="filter">
+        <legend class="sr-only">Saring menu menurut kategori</legend>
+        <div class="filter-row reveal">
+          <div class="chips">
+            {categories.map((c, i) => (
+              <>
+                <input class="chip-input" type="radio" name="kategori" id={`f-${c.id}`} value={c.id} checked={i === 0} />
+                <label class="chip" for={`f-${c.id}`}>{c.label}</label>
+              </>
+            ))}
+            <input class="chip-input" type="radio" name="kategori" id="f-semua" value="semua" />
+          </div>
+          <p class="price-note">Harga di gerai. Tombol Pesan langsung ke WhatsApp.</p>
+        </div>
+      </fieldset>
+
+      <ul class="menu-grid stagger">
+        <li class="featured" data-cats="andalan" style="--i:0">
+          <div class="photo">
+            <Picture src={sikokPhoto} formats={fmt} fallbackFormat="webp" widths={[320, 480, 706]} sizes="(min-width: 1100px) 353px, (min-width: 640px) 60vw, calc(100vw - 80px)" alt="Paket Sikok: lenjer, kapal selam medium, kulit, dan adaan di piring hijau" />
+          </div>
+          <div>
+            <h3>Paket Sikok</h3>
+            <p>Lenjer, kapal selam medium, kulit, dan adaan. Empat pempek, cukup untuk satu orang.</p>
+          </div>
+          <div class="row">
+            <span class="price">Rp15.000</span>
+            <a class="btn btn-gold" href={waLink(waText.item('Paket Sikok'))} rel="noopener" target="_blank" aria-label="Pesan Paket Sikok lewat WhatsApp">+ Pesan</a>
+          </div>
+        </li>
+        {menu.map((m, i) => (
+          <li class="card" data-cats={[...m.cats, 'semua'].join(' ')} style={`--i:${(i % 4) + 1}`}>
+            <div class="photo">
+              <Picture src={m.image} formats={fmt} fallbackFormat="webp" widths={[120, 200, 300]} sizes="(min-width: 1100px) 144px, 100px" alt={m.name} />
+            </div>
+            <div class="txt">
+              <div>
+                <h3>{m.name}</h3>
+                <p>{m.desc}</p>
+              </div>
+              <div class="row">
+                <span class="price">{rupiah(m.price)}</span>
+                <a class="btn btn-line btn-sm" href={waLink(waText.item(m.name))} rel="noopener" target="_blank" aria-label={`Pesan ${m.name} lewat WhatsApp`}>+ Pesan</a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <label class="btn btn-line btn-sq btn-lg see-all see-all-bottom" for="f-semua">Lihat {menu.length} menu dan harga</label>
+    </div>
+  </section>
+
+  <!-- Cara pesan -->
+  <section class="cara on-dark shift-dark" id="cara-pesan" aria-labelledby="cara-title">
+    <div class="wrap cara-grid">
+      <div class="intro reveal">
+        <h2 id="cara-title">Makan sekarang, atau stok di rumah?</h2>
+        <p>Empat cara pesan pempek kami. Pilih yang paling pas.</p>
+        <div class="photo parallax">
+          <Picture src={caraPhoto} formats={fmt} widths={[360, 560, 768]} sizes="(min-width: 1100px) 384px, calc(100vw - 40px)" alt="Pempek frozen dalam kemasan vacuum" />
+        </div>
+      </div>
+      <ol class="opsi-grid stagger">
+        <li class="opsi is-main" style="--i:0">
+          <div class="opsi-top">
+            <span class="opsi-icons"><Icon name="shopee" /><Icon name="gojek" /></span>
+            <span class="opsi-num" aria-hidden="true">01</span>
+          </div>
+          <h3>Makan sekarang</h3>
+          <p>Pesan lewat ShopeeFood atau GoFood. Driver mengambil langsung dari dapur kami.</p>
+          <div class="btns">
+            <a class="btn btn-solid btn-sm" href={site.links.shopeeFood} rel="noopener" target="_blank">Buka ShopeeFood</a>
+            <a class="btn btn-solid btn-sm" href={site.links.goFood} rel="noopener" target="_blank">Buka GoFood</a>
+          </div>
+        </li>
+        <li class="opsi" style="--i:1">
+          <div class="opsi-top">
+            <span class="opsi-icons"><Icon name="whatsapp" /></span>
+            <span class="opsi-num" aria-hidden="true">02</span>
+          </div>
+          <h3>Stok frozen</h3>
+          <p>Pempek vacuum dengan cuko botol. Simpan di freezer, goreng kapan saja.</p>
+          <div class="btns">
+            <a class="btn btn-cream-line btn-sm" href={waLink(waText.frozen)} rel="noopener" target="_blank" aria-label="Chat WhatsApp untuk pesan stok frozen">Chat WhatsApp</a>
+          </div>
+        </li>
+        <li class="opsi" style="--i:2">
+          <div class="opsi-top">
+            <span class="opsi-icons"><Icon name="whatsapp" /></span>
+            <span class="opsi-num" aria-hidden="true">03</span>
+          </div>
+          <h3>Acara dan hampers</h3>
+          <p>Tampah pempek untuk arisan atau rapat kantor. Minimal pesan Rp75.000.</p>
+          <div class="btns">
+            <a class="btn btn-cream-line btn-sm" href={waLink(waText.acara)} rel="noopener" target="_blank" aria-label="Chat WhatsApp untuk pesan acara dan hampers">Chat WhatsApp</a>
+          </div>
+        </li>
+        <li class="opsi" style="--i:3">
+          <div class="opsi-top">
+            <span class="opsi-icons"><Icon name="googlemaps" /></span>
+            <span class="opsi-num" aria-hidden="true">04</span>
+          </div>
+          <h3>Datang ke dapur</h3>
+          <p>Jl. Yudistira No. 8A, Gondangan, Maguwoharjo. Buka 10.00–21.00 WIB.</p>
+          <div class="btns">
+            <a class="btn btn-cream-line btn-sm" href={site.links.maps} rel="noopener" target="_blank">Buka Google Maps</a>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Cuko -->
+  <section class="cuko" aria-labelledby="cuko-title">
+    <div class="cuko-photo parallax">
+      <Picture src={cukoPhoto} formats={fmt} widths={[400, 800, 1200, 1728]} sizes="(min-width: 1100px) 60vw, 100vw" alt="Dua pempek kapal selam disiram cuko di piring hijau, dengan cuko botol di belakangnya" />
+    </div>
+    <div class="cuko-card-wrap wrap">
+      <div class="label-card reveal">
+        <h2 id="cuko-title">Pempeknya kenyal, <em>cukonya pedas manis</em></h2>
+        <p class="sub">Dua hal yang paling sering disebut pembeli di ulasan Google Maps.</p>
+        <p class="label-head">Yang kami jaga</p>
+        <dl class="label-rows">
+          <div><dt>Ikan tenggiri</dt><dd>Daging tenggiri segar, tanpa campuran ikan murah dan tanpa pemutih.</dd></div>
+          <div><dt>Cuko pempek</dt><dd>Pedas manis, dikemas terpisah dari pempeknya.</dd></div>
+          <div><dt>Tanpa pengawet</dt><dd>Tidak ada bahan pengawet di pempek maupun cukonya.</dd></div>
+          <div><dt>Satu dapur</dt><dd>Semua dimasak di dapur kami di Maguwoharjo, Sleman.</dd></div>
+          <div><dt>Halal</dt><dd>Semua menu bersertifikat halal. No. {site.halalNumber}.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frozen -->
+  <section class="sec frozen" id="frozen" aria-labelledby="frozen-title">
+    <div class="wrap">
+      <div class="frozen-head reveal">
+        <div class="t">
+          <p class="eyebrow">Pempek frozen</p>
+          <h2 id="frozen-title">Stok di freezer, <em>goreng kapan saja</em></h2>
+          <p class="lead">Pempek kami dikemas vacuum, cukonya dibotolkan terpisah. Cocok untuk stok di rumah, oleh-oleh, atau dikirim ke keluarga di luar kota.</p>
+        </div>
+        <a class="btn btn-solid btn-lg frozen-cta-top" href={waLink(waText.frozen)} rel="noopener" target="_blank">Pesan frozen via WhatsApp</a>
+      </div>
+      <div class="frozen-body">
+        <div class="frozen-photo parallax reveal">
+          <Picture src={frozenPhoto} formats={fmt} widths={[360, 520, 800, 1040]} sizes="(min-width: 1100px) 520px, calc(100vw - 40px)" alt="Pempek frozen dalam kemasan vacuum, cuko botol, dan pempek goreng di piring hijau" />
+        </div>
+        <div class="frozen-info">
+          <dl class="kemasan reveal">
+            <div><dt>Isi kemasan</dt><dd>Isi 10: 3 lenjer, 3 telur kecil, 2 adaan, 2 kulit (± 450 g), plus cuko botol 250 ml. Ada juga isi 20.</dd></div>
+            <div><dt>Tahan simpan</dt><dd>3 bulan di freezer, 3 hari di kulkas setelah dicairkan. Cuko tahan 2 minggu di kulkas.</dd></div>
+            <div><dt>Kirim di Jogja</dt><dd>GoSend atau GrabExpress dari dapur kami. Pesan sebelum 15.00, sampai hari itu juga.</dd></div>
+            <div><dt>Luar kota</dt><dd>Paxel atau JNE YES, dikemas styrofoam dan ice gel, untuk Pulau Jawa dan Bali. Pesan sebelum 11.00, dikirim hari itu. Ongkir dihitung di WhatsApp.</dd></div>
+            <div><dt>Harga</dt><dd class="harga">Mulai Rp45.000</dd></div>
+          </dl>
+          <div class="masak reveal on-dark">
+            <h3>Cara masak dari beku</h3>
+            <ol>
+              <li><span class="n" aria-hidden="true">1</span><p>Keluarkan dari freezer, diamkan 15 menit di suhu ruang.</p></li>
+              <li><span class="n" aria-hidden="true">2</span><p>Goreng di minyak panas, api sedang, 3 sampai 5 menit sampai mengembang.</p></li>
+              <li><span class="n" aria-hidden="true">3</span><p>Potong, lalu siram cuko yang sudah dihangatkan.</p></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <a class="btn btn-solid btn-lg frozen-cta-bottom" href={waLink(waText.frozen)} rel="noopener" target="_blank">Pesan frozen via WhatsApp</a>
+    </div>
+  </section>
+
+  <!-- Kata pembeli -->
+  <section class="sec ulasan" aria-labelledby="ulasan-title">
+    <div class="wrap">
+      <h2 id="ulasan-title" class="reveal">Kata pembeli soal <em>rasanya</em></h2>
+      <ul class="ratings reveal">
+        <li class="rating"><strong data-count="5.0">5,0</strong><span><span class="src">Google Maps</span><span class="sub">9 ulasan<span class="mob">, semuanya bintang 5</span></span></span></li>
+        <li class="rating"><strong data-count="4.8">4,8</strong><span><span class="src">ShopeeFood</span><span class="sub">127 penilaian</span></span></li>
+      </ul>
+      <figure class="quote-card reveal">
+        <p class="stars" aria-label="Bintang 5">★★★★★</p>
+        <blockquote><p>"Pempeknya enak, dagingnya berasa. Dengan kualitas yang premium tapi harga masih masuk, apalagi di kantong mahasiswa."</p></blockquote>
+        <figcaption>Ulasan bintang 5 dari pembeli di Google Maps</figcaption>
+      </figure>
+      <p class="ringkasan reveal"><span class="k">Ringkasan ulasan<span class="mob"> dari</span> Google Maps</span><span class="v">tekstur kenyal, kuah cuko pedas manis gurih.</span></p>
+      <div class="ulasan-cta">
+        <a class="btn btn-line btn-lg" href={site.links.maps} rel="noopener" target="_blank">Baca ulasan di Google Maps</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cerita -->
+  <section class="sec cerita" id="cerita" aria-labelledby="cerita-title" style="padding-top:16px">
+    <div class="wrap cerita-grid">
+      <div class="kolase">
+        <div class="big parallax reveal">
+          <Picture src={ruriPhoto} formats={fmt} widths={[360, 470, 700, 940]} sizes="(min-width: 1100px) 470px, (min-width: 900px) 34vw, calc(100vw - 40px)" alt="Bu Ruri, pemilik Pempek Asli Wong Kito" />
+        </div>
+        <div class="sm sm-1 reveal">
+          <Picture src={tekwanPhoto} formats={fmt} widths={[180, 280, 528]} sizes="(min-width: 1100px) 280px, (min-width: 900px) 20vw, 45vw" alt="Semangkuk tekwan" />
+        </div>
+        <div class="sm sm-2 reveal">
+          <Picture src={tampahSmall} formats={fmt} widths={[180, 280, 528]} sizes="(min-width: 1100px) 280px, (min-width: 900px) 20vw, 45vw" alt="Tampah pempek dengan cuko" />
+        </div>
+      </div>
+      <div class="txt reveal">
+        <h2 id="cerita-title">Cerita <em>Dapur Mama</em></h2>
+        <p class="p1">Dalam bahasa Palembang, wong kito artinya orang kita. Bu Ruri memakai nama itu waktu mulai jualan pempek tahun 2022, dari dapurnya di Maguwoharjo, Sleman.</p>
+        <p class="p2">Sampai sekarang setiap porsi masih dimasak di dapur yang sama, oleh Bu Ruri sendiri dan keluarganya.</p>
+        <p class="sig">Bu Ruri, pemilik Pempek Asli Wong Kito</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Acara -->
+  <section class="acara" aria-labelledby="acara-title">
+    <div class="wrap">
+      <div class="banner on-dark reveal">
+        <div class="t">
+          <h2 id="acara-title">Ada arisan atau rapat kantor?</h2>
+          <p>Kami siapkan tampah pempek lengkap dengan cuko. Pesan lewat WhatsApp, minimal Rp75.000.</p>
+          <a class="btn btn-gold btn-lg" href={waLink(waText.acara)} rel="noopener" target="_blank"><span class="long">Tanya paket acara di WhatsApp</span><span class="short">Tanya paket acara</span></a>
+        </div>
+        <div class="photo slow-zoom">
+          <Picture src={tampahPhoto} formats={fmt} widths={[360, 560, 840, 1126]} sizes="(min-width: 900px) 40vw, calc(100vw - 40px)" alt="Tampah pempek lengkap dengan lenjer, telur kecil, adaan, kulit, dan semangkuk cuko" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kanal resmi -->
+  <section class="sec kanal" id="kontak" aria-labelledby="kanal-title" style="padding-top:0">
+    <div class="wrap kanal-grid">
+      <div class="reveal">
+        <h2 id="kanal-title">Beli yang <em>asli</em> cuma di sini</h2>
+        <p class="lead">Banyak usaha lain memakai nama Wong Kito. Kami hanya punya satu dapur, di Maguwoharjo, Sleman, dan tidak membuka cabang.</p>
+        <dl class="kanal-list">
+          <div><dt>ShopeeFood</dt><dd><a href={site.links.shopeeFood} rel="noopener" target="_blank">{site.name}</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href={waLink()} rel="noopener" target="_blank">{site.phoneDisplay}</a></dd></div>
+          <div><dt>Instagram</dt><dd><a href={site.instagramUrl} rel="noopener" target="_blank">{site.instagram}</a></dd></div>
+          <div><dt>Alamat</dt><dd><a href={site.links.maps} rel="noopener" target="_blank">Jl. Yudistira No. 8A<span class="full">, Maguwoharjo</span></a></dd></div>
+        </dl>
+      </div>
+      <div class="faq reveal">
+        <h3 class="faq-title">Pertanyaan yang sering masuk</h3>
+        <details open>
+          <summary>Pempek Wong Kito di kota lain itu cabang kalian?</summary>
+          <p>Bukan. Kami tidak punya cabang. Pesan lewat kanal di <span class="d-only">sebelah kiri</span><span class="m-only">atas</span> supaya yang datang benar dari dapur kami.</p>
+        </details>
+        <details>
+          <summary>Paket Sikok isinya apa saja?</summary>
+          <p>Lenjer, kapal selam medium, kulit, dan adaan. Empat pempek, cukup untuk satu orang.</p>
+        </details>
+        <details>
+          <summary>Apakah pempeknya halal?</summary>
+          <p>Semua menu bersertifikat halal. No. {site.halalNumber}.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <BrandSection />
+</Base>

@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-footer.png';
+import { site, waLink } from '../data/site';
+const year = 2026;
+---
+<footer class="footer on-dark">
+  <div class="wrap">
+    <div class="foot-tag reveal">
+      <Image src={logo} alt="" width={96} height={96} densities={[1, 2]} />
+      <p class="big">Rajanya <em>iwak asli</em></p>
+      <p>{site.name}, berjualan sejak {site.since}.</p>
+    </div>
+    <hr class="foot-line" />
+    <div class="foot-info">
+      <div>
+        <h2>Alamat</h2>
+        <p>{site.addressFull}</p>
+      </div>
+      <div>
+        <h2>Jam buka</h2>
+        <p>Setiap hari<br />{site.hours.label} WIB</p>
+      </div>
+      <div>
+        <h2>Hubungi</h2>
+        <ul>
+          <li><a href={waLink()} rel="noopener" target="_blank">WhatsApp {site.phoneDisplay}</a></li>
+          <li><a href={site.instagramUrl} rel="noopener" target="_blank">Instagram {site.instagram}</a></li>
+          <li><a href="/">pempekwongkito.web.id</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <small>© {year} {site.name}</small>
+      <a class="btn btn-cream-line btn-lg" href="/brand">Unduh logo dan panduan brand</a>
+    </div>
+  </div>
+</footer>

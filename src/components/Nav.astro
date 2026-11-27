@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-nav.png';
+import { site } from '../data/site';
+
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const base = home ? '' : '/';
+const links = [
+  { id: 'menu', label: 'Menu' },
+  { id: 'cara-pesan', label: 'Cara pesan' },
+  { id: 'cerita', label: 'Cerita' },
+  { id: 'kontak', label: 'Kontak' },
+];
+---
+<header class="nav" data-nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label={`${site.name}, ke beranda`}>
+      <Image src={logo} alt="" width={48} height={48} densities={[1, 2]} loading="eager" />
+      <span class="brand-name"><span class="long">{site.name}</span><span class="short">{site.shortName}</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Utama">
+      {links.map((l) => <a href={`${base}#${l.id}`} data-spy={l.id}>{l.label}</a>)}
+    </nav>
+    <a class="btn btn-solid nav-cta" href={`${base}#cara-pesan`}>Pesan sekarang</a>
+    <button class="nav-toggle" type="button" popovertarget="nav-pop" aria-label="Buka navigasi">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div id="nav-pop" class="nav-pop" popover>
+    <nav aria-label="Navigasi seluler">
+      <ul>
+        {links.map((l) => <li><a href={`${base}#${l.id}`} data-spy={l.id}>{l.label}</a></li>)}
+        <li><a class="btn btn-solid" href={`${base}#cara-pesan`}>Pesan sekarang</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
