@@ -417,6 +417,27 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .menu-grid > :not([data-cats~='andalan']) { display: none; }
 }
 
+/* pagination menu (diisi motion.ts; tanpa JS semua kartu tampil) */
+.menu .menu-grid > [data-off] { display: none; }
+.pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; margin-top: 24px; }
+.pager[hidden] { display: none; }
+.pager button {
+  min-width: 44px; height: 44px; padding: 0 12px; border-radius: 10px;
+  border: 1.5px solid var(--tinta-70); background: transparent; color: var(--tinta);
+  font-weight: 700; font-size: 0.9375rem; cursor: pointer; transition: background-color .2s, color .2s, border-color .2s;
+}
+.pager button:hover:not(:disabled):not([aria-current]) { border-color: var(--maroon); color: var(--maroon); }
+.pager button[aria-current='page'] { background: var(--maroon); border-color: var(--maroon); color: var(--krem); }
+.pager button:disabled { opacity: .35; cursor: default; }
+.pager .count { flex-basis: 100%; text-align: center; font-size: 0.875rem; color: var(--tinta-70); margin-top: 4px; }
+@media (min-width: 1100px) {
+  .pager { gap: 8px; margin-top: 36px; }
+  .pager .count { flex-basis: auto; margin: 0 0 0 12px; }
+}
+@media (forced-colors: active) {
+  .pager button[aria-current='page'] { outline: 3px solid Highlight; text-decoration: underline; }
+}
+
 /* ---------- Cara pesan ---------- */
 .cara { background: var(--maroon); color: var(--krem); padding-block: 64px; }
 .cara-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }

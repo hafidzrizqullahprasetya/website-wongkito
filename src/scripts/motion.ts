@@ -125,8 +125,77 @@ function slider() {
   );
 }
 
+// Pagination grid menu: 6 kartu per halaman (2 kolom ke atas), 5 di mobile.
+// Kategori Andalan tidak dipecah karena tata letaknya kartu unggulan + 4 kartu.
+function menuPager() {
+  const menu = document.querySelector<HTMLElement>('.menu');
+  const grid = menu?.querySelector<HTMLElement>('.menu-grid');
+  const pager = menu?.querySelector<HTMLElement>('[data-pager]');
+  const status = menu?.querySelector<HTMLElement>('[data-pager-status]');
+  if (!menu || !grid || !pager || !status) return;
+  const items = [...grid.children] as HTMLElement[];
+  const wide = matchMedia('(min-width: 640px)');
+  let page = 1;
+
+  const render = (fromPager = false) => {
+    const cat = menu.querySelector<HTMLInputElement>('input[name="kategori"]:checked')?.value ?? 'andalan';
+    const size = wide.matches ? 6 : 5;
+    const list = items.filter((el) => (el.dataset.cats ?? '').split(' ').includes(cat));
+    const pages = cat === 'andalan' ? 1 : Math.ceil(list.length / size);
+    page = Math.min(Math.max(page, 1), pages);
+    items.forEach((el) => el.removeAttribute('data-off'));
+    pager.hidden = pages <= 1;
+    if (pages <= 1) {
+      pager.textContent = '';
+      return;
+    }
+    list.forEach((el, i) => {
+      if (Math.floor(i / size) + 1 !== page) el.setAttribute('data-off', '');
+    });
+    const from = (page - 1) * size + 1;
+    const to = Math.min(page * size, list.length);
+    const btn = (label: string, go: number, aria: string, extra = '') =>
+      `<button type="button" data-go="${go}" aria-label="${aria}"${extra}>${label}</button>`;
+    let html = btn('‹', page - 1, 'Halaman sebelumnya', page === 1 ? ' disabled' : '');
+    for (let n = 1; n <= pages; n++) html += btn(String(n), n, `Halaman ${n}`, n === page ? ' aria-current="page"' : '');
+    html += btn('›', page + 1, 'Halaman berikutnya', page === pages ? ' disabled' : '');
+    html += `<span class="count" aria-hidden="true">${from}–${to} dari ${list.length}</span>`;
+    pager.innerHTML = html;
+    if (fromPager) status.textContent = `Menampilkan menu ${from} sampai ${to} dari ${list.length}`;
+  };
+
+  pager.addEventListener('click', (ev) => {
+    const b = (ev.target as Element).closest<HTMLButtonElement>('button[data-go]');
+    if (!b || b.disabled) return;
+    page = Number(b.dataset.go);
+    render(true);
+    // Tombol lama sudah diganti: kembalikan fokus ke panah yang sama (bila masih aktif) atau ke halaman aktif.
+    const aria = b.getAttribute('aria-label') ?? '';
+    const arrow = aria.startsWith('Halaman s') || aria.startsWith('Halaman b')
+      ? pager.querySelector<HTMLButtonElement>(`button[aria-label="${aria}"]:not(:disabled)`)
+      : null;
+    (arrow ?? pager.querySelector<HTMLButtonElement>('button[aria-current]'))?.focus({ preventScroll: true });
+    // Kembali ke atas grid kalau bagian atasnya sudah tergulir lewat.
+    const navH = document.querySelector<HTMLElement>('[data-nav]')?.offsetHeight ?? 0;
+    const top = menu.querySelector<HTMLElement>('.filter')?.getBoundingClientRect().top ?? 0;
+    if (top < navH) {
+      const target = menu.querySelector<HTMLElement>('.filter')!;
+      if (lenis) lenis.scrollTo(target);
+      else target.scrollIntoView({ block: 'start' });
+    }
+  });
+  menu.addEventListener('change', (ev) => {
+    if ((ev.target as HTMLInputElement).name !== 'kategori') return;
+    page = 1;
+    render();
+  });
+  wide.addEventListener('change', () => render());
+  render();
+}
+
 function init() {
   anchors();
+  menuPager();
   revealFallback();
   navSpy();
   countUp();
