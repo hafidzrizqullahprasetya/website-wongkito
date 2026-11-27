@@ -499,6 +499,8 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 .opsi p { font-size: 0.9375rem; line-height: 1.55; color: var(--di-maroon); }
 .opsi.is-main p { color: var(--tinta-70); }
 .opsi .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+.opsi.is-main .btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.opsi.is-main .btns .btn-line { grid-column: 1 / -1; }
 .opsi .btn-sm.btn-solid { border-radius: 10px; }
 @media (min-width: 768px) {
   .opsi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
