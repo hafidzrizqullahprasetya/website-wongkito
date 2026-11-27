@@ -123,6 +123,38 @@ function countUp() {
 function slider() {
   const track = document.getElementById('slides');
   if (!track) return;
+  // Satu slide per gesture sentuh: kibasan cepat yang melewati slide berikutnya dihentikan di sana.
+  const step = () => {
+    const li = track.querySelectorAll('li');
+    return li.length > 1 ? li[1].offsetLeft - li[0].offsetLeft : track.clientWidth;
+  };
+  let start = 0;
+  let locked = false;
+  let gesture = false; // hanya selama gesture sentuh dan momentumnya, bukan untuk tombol ‹ ›
+  let endTimer = 0;
+  track.addEventListener('touchstart', () => {
+    start = Math.round(track.scrollLeft / step()) * step();
+    locked = false;
+    gesture = true;
+    clearTimeout(endTimer);
+  }, { passive: true });
+  track.addEventListener('touchend', () => {
+    endTimer = window.setTimeout(() => (gesture = false), 1500);
+  }, { passive: true });
+  track.addEventListener('scroll', () => {
+    const s = step();
+    if (!gesture || locked || Math.abs(track.scrollLeft - start) <= s * 1.05) return;
+    // Momentum melewati slide berikutnya: tahan di sana. Chrome bisa melanjutkan momentum
+    // setelah kunci dilepas, jadi penjagaan tetap aktif sampai gesture selesai (gesture=false).
+    locked = true;
+    const target = start + Math.sign(track.scrollLeft - start) * s;
+    track.style.overflowX = 'hidden';
+    track.scrollTo({ left: target, behavior: 'instant' as ScrollBehavior });
+    setTimeout(() => {
+      track.style.overflowX = '';
+      locked = false;
+    }, 350);
+  }, { passive: true });
   document.querySelectorAll<HTMLButtonElement>('[data-slide]').forEach((b) =>
     b.addEventListener('click', () => {
       const card = track.querySelector('li');
