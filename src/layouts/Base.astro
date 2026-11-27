@@ -19,15 +19,25 @@ const canonical = new URL(cleanPath, SITE_URL).href;
 const ogImage = new URL('/og.jpg', SITE_URL).href;
 const prices = menu.map((m) => m.price);
 
-const jsonLd = {
-  '@context': 'https://schema.org',
+const logoUrl = `${SITE_URL}/icon-512.png`;
+
+const restaurant = {
   '@type': 'Restaurant',
   '@id': `${SITE_URL}/#restoran`,
   name: site.name,
+  alternateName: site.alternateNames,
   slogan: 'Rajanya Iwak Asli',
   url: `${SITE_URL}/`,
-  image: ogImage,
-  logo: `${SITE_URL}/icon-512.png`,
+  image: [ogImage, logoUrl],
+  logo: {
+    '@type': 'ImageObject',
+    '@id': `${SITE_URL}/#logo`,
+    url: logoUrl,
+    contentUrl: logoUrl,
+    width: 512,
+    height: 512,
+    caption: site.name,
+  },
   telephone: site.phoneE164,
   servesCuisine: 'Pempek',
   priceRange: `${rupiah(Math.min(...prices))}–${rupiah(Math.max(...prices))}`,
@@ -50,6 +60,19 @@ const jsonLd = {
   }],
   sameAs: [site.links.maps, site.instagramUrl, site.tiktokUrl, site.threadsUrl, site.links.shopeeFood, site.links.goFood],
 };
+
+// WebSite (nama situs di hasil Google) hanya di beranda, sesuai panduan Google Search Central "Site names".
+const website = {
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: site.name,
+  alternateName: site.alternateNames,
+  url: `${SITE_URL}/`,
+  inLanguage: 'id',
+  publisher: { '@id': restaurant['@id'] },
+};
+
+const jsonLd = { '@context': 'https://schema.org', '@graph': home ? [website, restaurant] : [restaurant] };
 ---
 <!doctype html>
 <html lang="id">

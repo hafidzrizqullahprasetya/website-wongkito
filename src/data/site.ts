@@ -6,6 +6,7 @@ const WA_NUMBER = '62895423492186';
 export const site = {
   name: 'Pempek Asli Wong Kito',
   shortName: 'Wong Kito',
+  alternateNames: ['Wong Kito', 'Pempek Wong Kito'],
   tagline: 'Rajanya iwak asli',
   since: 2022,
   phoneDisplay: '+62 895-4234-92186',
