@@ -120,7 +120,7 @@ const fmt = ['avif', 'webp'] as const;
             <div class="txt">
               <div>
                 <h3>{m.name}</h3>
-                <p>{m.isi && <strong class="isi">Isi {m.isi} pempek: </strong>}{m.desc}</p>
+                <p>{m.isi ? <><strong class="isi">Isi {m.isi} pempek: </strong>{m.desc.charAt(0).toLowerCase() + m.desc.slice(1)}</> : m.desc}</p>
               </div>
               <div class="row">
                 <span class="price">{rupiah(m.price)}{m.unit && <span class="unit"> / {m.unit}</span>}</span>

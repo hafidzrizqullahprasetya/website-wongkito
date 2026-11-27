@@ -406,11 +406,11 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 .card .txt { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 2px 2px 2px 0; }
 .card h3 { font-size: 1.25rem; line-height: 1.25; }
 .card p { font-size: 0.875rem; line-height: 1.45; color: var(--tinta-70); margin-top: 8px; }
-.card .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 6px; }
+.card .row { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 8px 10px; }
 /* Satuan di bawah harga: harga dan tombol Pesan selalu sebaris di semua kartu. */
-.card .price .unit { display: block; font-family: var(--sans); font-weight: 600; font-size: 0.875rem; line-height: 1.2; letter-spacing: 0; color: var(--tinta-70); }
+.card .price .unit { font-family: var(--sans); font-weight: 600; font-size: 0.875rem; letter-spacing: 0; color: var(--tinta-70); }
 .card .price { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; font-size: 1.125rem; color: var(--maroon); white-space: nowrap; }
-.card .btn-sm { padding-inline: 14px; font-size: 0.875rem; }
+.card .btn-sm { padding-inline: 10px; font-size: 0.875rem; }
 @media (min-width: 640px) {
   .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .featured { grid-column: 1 / -1; }
