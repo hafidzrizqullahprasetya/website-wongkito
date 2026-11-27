@@ -7,6 +7,10 @@
 :80 {
 	root * /srv
 
+	# www -> apex (header Host dari tunnel Cloudflare); path dan query ikut dibawa.
+	@www host www.pempekwongkito.web.id
+	redir @www https://pempekwongkito.web.id{uri} 301
+
 	# /brand/ -> /brand (URL kanonik tanpa garis miring di akhir), query string ikut dibawa
 	@trailingq {
 		path_regexp trailingq ^(.+)/$
@@ -30,7 +34,7 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		X-Frame-Options "SAMEORIGIN"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
-		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 		-Server
 	}
 
