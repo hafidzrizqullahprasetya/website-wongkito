@@ -399,8 +399,8 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 }
 /* Foto persegi yang terisi piring (cutout), tinggi kartu mengikuti isi. */
 .card .photo {
-  flex: none; width: clamp(88px, 26vw, 104px); aspect-ratio: 1; background: var(--krem); border-radius: 10px;
-  display: grid; place-items: center; padding: 4px;
+  flex: none; width: clamp(80px, 22vw, 104px); aspect-ratio: 1; background: var(--krem); border-radius: 10px;
+  display: grid; place-items: center; padding: 4px; align-self: center;
 }
 .card .photo img { width: 100%; height: 100%; object-fit: contain; }
 .card .txt { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 2px 2px 2px 0; }
@@ -423,19 +423,26 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .featured .price { font-size: 2rem; }
   .featured .row { margin-top: 0; }
   .card { border-radius: 20px; padding: 12px; gap: 16px; }
-  .card .photo { width: clamp(104px, calc(104px + (100vw - 1280px) / 4.5), 140px); border-radius: 12px; padding: 6px; }
+  .card .photo { width: clamp(96px, calc(96px + (100vw - 1280px) / 3.6), 140px); border-radius: 12px; padding: 6px; }
   .card .txt { padding: 4px 0 0; }
   .card h3 { font-size: 1.5rem; }
   .card p { margin-top: 6px; line-height: 1.5; }
   .card .price { font-size: 1.375rem; }
-  .card .btn-sm { font-size: 0.9375rem; padding-inline: 14px; }
+  .card .btn-sm { font-size: 0.9375rem; padding-inline: 10px; }
 }
 /* Desktop: kartu unggulan jadi banner selebar penuh (Andalan: unggulan + 2x2 kartu ringkas,
    tanpa ruang kosong); kategori lain tiga kolom mulai 1280. */
+@media (min-width: 640px) {
+  .featured .row { justify-content: flex-start; column-gap: 24px; }
+}
+@media (min-width: 640px) and (max-width: 1099px) {
+  .card .photo { width: 88px; }
+}
 @media (min-width: 1100px) {
-  .featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto; column-gap: 40px; row-gap: 16px; align-items: end; padding: 24px 40px 24px 24px; }
-  .featured .photo { grid-row: span 2; align-self: center; margin-bottom: 0; aspect-ratio: 353 / 240; }
-  .featured .row { align-self: start; justify-content: flex-start; gap: 24px; }
+  .featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); grid-template-rows: auto auto; column-gap: 40px; row-gap: 16px; align-items: end; padding: 20px 40px 20px 20px; }
+  /* Banner ringkas (±320px): foto dibatasi tingginya, tanpa area merah kosong. */
+  .featured .photo { grid-row: span 2; align-self: center; margin-bottom: 0; aspect-ratio: auto; height: 280px; }
+  .featured .row { align-self: start; }
 }
 @media (min-width: 1280px) {
   .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
