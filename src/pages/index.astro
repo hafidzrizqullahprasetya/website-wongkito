@@ -153,10 +153,11 @@ const fmt = ['avif', 'webp'] as const;
             <span class="opsi-num" aria-hidden="true">01</span>
           </div>
           <h3>Makan sekarang</h3>
-          <p>Pesan lewat ShopeeFood atau GoFood. Driver mengambil langsung dari dapur kami.</p>
+          <p>Pesan lewat ShopeeFood atau GoFood, atau chat WhatsApp untuk diantar atau ambil di dapur.</p>
           <div class="btns">
             <a class="btn btn-solid btn-sm" href={site.links.shopeeFood} rel="noopener" target="_blank">Buka ShopeeFood</a>
             <a class="btn btn-solid btn-sm" href={site.links.goFood} rel="noopener" target="_blank">Buka GoFood</a>
+            <a class="btn btn-line btn-sm" href={waLink(waText.pesan)} rel="noopener" target="_blank" aria-label="Chat WhatsApp untuk pesan diantar atau ambil di dapur">Chat WhatsApp</a>
           </div>
         </li>
         <li class="opsi" style="--i:1">
@@ -254,6 +255,22 @@ const fmt = ['avif', 'webp'] as const;
     </div>
   </section>
 
+  <!-- Acara -->
+  <section class="acara" id="acara" aria-labelledby="acara-title">
+    <div class="wrap">
+      <div class="banner on-dark reveal">
+        <div class="t">
+          <h2 id="acara-title">Ada arisan atau rapat kantor?</h2>
+          <p>Kami siapkan tampah pempek lengkap dengan cuko. Pesan lewat WhatsApp, minimal Rp75.000. Isi dan harga tampah bisa disesuaikan, diskusikan langsung lewat WhatsApp.</p>
+          <a class="btn btn-gold btn-lg" href={waLink(waText.acara)} rel="noopener" target="_blank"><span class="long">Tanya paket acara di WhatsApp</span><span class="short">Tanya paket acara</span></a>
+        </div>
+        <div class="photo slow-zoom">
+          <Picture src={tampahPhoto} formats={fmt} widths={[360, 560, 840, 1126]} sizes="(min-width: 900px) 42vw, calc(105vw - 40px)" alt="Tampah pempek lengkap dengan lenjer, telur kecil, adaan, kulit, dan semangkuk cuko" />
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Kata pembeli -->
   <section class="sec ulasan" aria-labelledby="ulasan-title">
     <div class="wrap">
@@ -297,22 +314,6 @@ const fmt = ['avif', 'webp'] as const;
     </div>
   </section>
 
-  <!-- Acara -->
-  <section class="acara" aria-labelledby="acara-title">
-    <div class="wrap">
-      <div class="banner on-dark reveal">
-        <div class="t">
-          <h2 id="acara-title">Ada arisan atau rapat kantor?</h2>
-          <p>Kami siapkan tampah pempek lengkap dengan cuko. Pesan lewat WhatsApp, minimal Rp75.000.</p>
-          <a class="btn btn-gold btn-lg" href={waLink(waText.acara)} rel="noopener" target="_blank"><span class="long">Tanya paket acara di WhatsApp</span><span class="short">Tanya paket acara</span></a>
-        </div>
-        <div class="photo slow-zoom">
-          <Picture src={tampahPhoto} formats={fmt} widths={[360, 560, 840, 1126]} sizes="(min-width: 900px) 42vw, calc(105vw - 40px)" alt="Tampah pempek lengkap dengan lenjer, telur kecil, adaan, kulit, dan semangkuk cuko" />
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Kanal resmi -->
   <section class="sec kanal" id="kontak" aria-labelledby="kanal-title" style="padding-top:0">
     <div class="wrap kanal-grid">
@@ -339,6 +340,14 @@ const fmt = ['avif', 'webp'] as const;
         <details>
           <summary>Apakah pempeknya halal?</summary>
           <p>Semua menu bersertifikat halal. No. {site.halalNumber}.</p>
+        </details>
+        <details>
+          <summary>Bayarnya pakai apa?</summary>
+          <p>Pesanan lewat WhatsApp dibayar dengan QRIS. Pesanan lewat ShopeeFood/GoFood dibayar di aplikasinya.</p>
+        </details>
+        <details>
+          <summary>Bisa pesan tampah untuk acara?</summary>
+          <p>Bisa, minimal Rp75.000. Isi dan harga tampah didiskusikan langsung lewat WhatsApp.</p>
         </details>
       </div>
     </div>
