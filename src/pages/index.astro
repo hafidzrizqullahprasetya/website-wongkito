@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { site, waLink, waText, rupiah } from '../data/site';
+import logoBulat from '../assets/logos/logo-bulat.png';
 import { categories, menu } from '../data/menu';
 
 import heroPlate from '../assets/photos/hero-paket-sikok.png';
@@ -113,8 +114,8 @@ const fmt = ['avif', 'webp'] as const;
         </li>
         {menu.map((m, i) => (
           <li class="card" data-cats={[...m.cats, 'semua'].join(' ')} style={`--i:${(i % 4) + 1}`}>
-            <div class="photo">
-              <Picture src={m.image} formats={fmt} fallbackFormat="webp" widths={[120, 200, 300]} sizes="(min-width: 1100px) 144px, 100px" alt={m.name} />
+            <div class={m.image ? 'photo' : 'photo no-photo'}>
+              {m.image ? <Picture src={m.image} formats={fmt} fallbackFormat="webp" widths={[120, 200, 300]} sizes="(min-width: 1100px) 144px, 100px" alt={m.name} /> : <Picture src={logoBulat} formats={fmt} fallbackFormat="webp" widths={[96, 144, 200]} sizes="(min-width: 1100px) 90px, 64px" alt="" />}
             </div>
             <div class="txt">
               <div>
@@ -165,7 +166,7 @@ const fmt = ['avif', 'webp'] as const;
             <span class="opsi-num" aria-hidden="true">02</span>
           </div>
           <h3>Stok frozen</h3>
-          <p>Pempek vacuum dengan cuko botol. Simpan di freezer, goreng kapan saja.</p>
+          <p>Pempek vacuum dengan cuko. Simpan di freezer, goreng kapan saja.</p>
           <div class="btns">
             <a class="btn btn-cream-line btn-sm" href={waLink(waText.frozen)} rel="noopener" target="_blank" aria-label="Chat WhatsApp untuk pesan stok frozen">Chat WhatsApp</a>
           </div>
@@ -224,7 +225,7 @@ const fmt = ['avif', 'webp'] as const;
         <div class="t">
           <p class="eyebrow">Pempek frozen</p>
           <h2 id="frozen-title">Stok di freezer, <em>goreng kapan saja</em></h2>
-          <p class="lead">Pempek kami dikemas vacuum, cukonya dibotolkan terpisah. Cocok untuk stok di rumah, <span class="nowrap">oleh-oleh</span>, atau dikirim ke keluarga di luar kota.</p>
+          <p class="lead">Pempek kami dikemas vacuum, cukonya dikemas terpisah. Cocok untuk stok di rumah, <span class="nowrap">oleh-oleh</span>, atau dikirim ke keluarga di luar kota.</p>
         </div>
         <a class="btn btn-solid btn-lg frozen-cta-top" href={waLink(waText.frozen)} rel="noopener" target="_blank">Pesan frozen via WhatsApp</a>
       </div>
@@ -234,11 +235,11 @@ const fmt = ['avif', 'webp'] as const;
         </div>
         <div class="frozen-info">
           <dl class="kemasan reveal">
-            <div><dt>Isi kemasan</dt><dd>Isi 10: 3 lenjer, 3 telur kecil, 2 adaan, 2 kulit (± 450 g), plus cuko botol 250 ml. Ada juga isi 20.</dd></div>
+            <div><dt>Isi kemasan</dt><dd>Pempek kecil isi 5, 10, atau 20, sudah termasuk cuko. Isi 10: 3 lenjer, 3 telur kecil, 2 adaan, 2 kulit (± 450 g). Ada juga Kapal Selam Medium isi 3 dan Kapal Selam isi 2. Jumlah bebas bisa dipesan lewat WhatsApp.</dd></div>
             <div><dt>Tahan simpan</dt><dd>3 bulan di freezer, 3 hari di kulkas setelah dicairkan. Cuko tahan 2 minggu di kulkas.</dd></div>
             <div><dt>Kirim di Jogja</dt><dd>GoSend atau GrabExpress dari dapur kami. Pesan sebelum 15.00, sampai hari itu juga.</dd></div>
             <div><dt>Luar kota</dt><dd>Paxel atau JNE YES, dikemas styrofoam dan ice gel, untuk Pulau Jawa dan Bali. Pesan sebelum 11.00, dikirim hari itu. Ongkir dihitung di WhatsApp.</dd></div>
-            <div><dt>Harga</dt><dd class="harga">Mulai Rp45.000</dd></div>
+            <div><dt>Harga</dt><dd class="harga">Mulai Rp16.500</dd></div>
           </dl>
           <div class="masak reveal on-dark">
             <h3>Cara masak dari beku</h3>
