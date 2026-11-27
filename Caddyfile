@@ -7,7 +7,12 @@
 :80 {
 	root * /srv
 
-	# /brand/ -> /brand (URL kanonik tanpa garis miring di akhir)
+	# /brand/ -> /brand (URL kanonik tanpa garis miring di akhir), query string ikut dibawa
+	@trailingq {
+		path_regexp trailingq ^(.+)/$
+		expression {query} != ""
+	}
+	redir @trailingq {re.trailingq.1}?{query} 301
 	@trailing path_regexp trailing ^(.+)/$
 	redir @trailing {re.trailing.1} 301
 
