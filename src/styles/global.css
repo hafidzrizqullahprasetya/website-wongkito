@@ -742,7 +742,8 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid var(--tinta-70); background: transparent;
   font-weight: 700; font-size: 1.375rem; cursor: pointer; display: grid; place-items: center;
 }
-.slide-nav button:hover { border-color: var(--maroon); color: var(--maroon); }
+.slide-nav button:hover:not(:disabled) { border-color: var(--maroon); color: var(--maroon); }
+.slide-nav button:disabled { opacity: .35; cursor: default; }
 .slides {
   display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   margin: 16px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 4px; scroll-padding-inline: var(--gutter);
@@ -764,6 +765,13 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 }
 .lb-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 .lightbox :focus-visible { outline-color: var(--emas); }
+.lb-nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 12px; color: var(--krem); }
+.lb-count { min-width: 4.5em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lb-step {
+  width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--krem); color: var(--tinta);
+  font-size: 1.5rem; font-weight: 700; cursor: pointer; display: grid; place-items: center;
+}
+.lb-step:disabled { opacity: .35; cursor: default; }
 .slides img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--garis); background: var(--garis); }
 @media (min-width: 768px) {
   .logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }

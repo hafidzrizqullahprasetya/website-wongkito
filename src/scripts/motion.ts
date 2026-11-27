@@ -159,7 +159,15 @@ function slider() {
       locked = false;
     }, 350);
   }, { passive: true });
-  document.querySelectorAll<HTMLButtonElement>('[data-slide]').forEach((b) =>
+  const arrows = document.querySelectorAll<HTMLButtonElement>('[data-slide]');
+  const ends = () =>
+    arrows.forEach((b) => {
+      const back = Number(b.dataset.slide) < 0;
+      b.disabled = back ? track.scrollLeft <= 4 : track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+    });
+  track.addEventListener('scroll', ends, { passive: true });
+  ends();
+  arrows.forEach((b) =>
     b.addEventListener('click', () => {
       const card = track.querySelector('li');
       const dx = (card?.getBoundingClientRect().width ?? 300) + 24;
@@ -349,15 +357,34 @@ function lightbox() {
   const wrap = box?.querySelector<HTMLElement>('.lb-scroll');
   const full = box?.querySelector<HTMLAnchorElement>('.lb-full');
   if (!box || !img || !wrap) return;
-  document.querySelectorAll<HTMLButtonElement>('.slide-open').forEach((b) =>
+  const opens = [...document.querySelectorAll<HTMLButtonElement>('.slide-open')];
+  const count = box.querySelector<HTMLElement>('.lb-count');
+  const steps = box.querySelectorAll<HTMLButtonElement>('[data-step]');
+  let cur = 0;
+  const show = (i: number) => {
+    cur = Math.max(0, Math.min(opens.length - 1, i));
+    const b = opens[cur];
+    img.src = b.dataset.full ?? '';
+    img.alt = b.querySelector('img')?.alt ?? '';
+    if (full) full.href = img.src;
+    if (count) count.textContent = `${cur + 1} / ${opens.length}`;
+    steps.forEach((s) => (s.disabled = cur + Number(s.dataset.step) < 0 || cur + Number(s.dataset.step) >= opens.length));
+    wrap.classList.remove('is-zoom');
+    wrap.scrollLeft = 0;
+  };
+  opens.forEach((b, i) =>
     b.addEventListener('click', () => {
-      img.src = b.dataset.full ?? '';
-      img.alt = b.querySelector('img')?.alt ?? '';
-      if (full) full.href = img.src;
-      wrap.classList.remove('is-zoom');
+      show(i);
       box.showModal();
     }),
   );
+  steps.forEach((s) => s.addEventListener('click', () => show(cur + Number(s.dataset.step))));
+  box.addEventListener('keydown', (ev) => {
+    if (ev.key === 'ArrowRight') show(cur + 1);
+    if (ev.key === 'ArrowLeft') show(cur - 1);
+  });
+  // Saat lightbox ditutup, carousel ikut ke slide terakhir yang dilihat.
+  box.addEventListener('close', () => opens[cur]?.scrollIntoView({ block: 'nearest', inline: 'start' }));
   img.addEventListener('click', () => wrap.classList.toggle('is-zoom'));
   box.addEventListener('click', (ev) => {
     if (ev.target === box) box.close();
