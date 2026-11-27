@@ -57,8 +57,8 @@ const fmt = ['avif', 'webp'] as const;
           src={heroPlate}
           fallbackFormat="webp"
           formats={fmt}
-          widths={[380, 560, 720, 960, 1280]}
-          sizes="(min-width: 1100px) 640px, (min-width: 768px) 88vw, calc(100vw - 28px)"
+          widths={[380, 560, 660, 760, 960, 1080, 1280]}
+          sizes="(min-width: 1100px) 640px, (min-width: 768px) 88vw, calc(100vw - 40px)"
           alt="Paket Sikok di piring hijau motif daun: lenjer, kapal selam medium, kulit, dan adaan disiram cuko"
           loading="eager"
           fetchpriority="high"
@@ -100,7 +100,7 @@ const fmt = ['avif', 'webp'] as const;
       <ul class="menu-grid stagger">
         <li class="featured" data-cats="andalan" style="--i:0">
           <div class="photo">
-            <Picture src={sikokPhoto} formats={fmt} fallbackFormat="webp" widths={[320, 480, 706]} sizes="(min-width: 1100px) 353px, (min-width: 640px) 60vw, calc(100vw - 80px)" alt="Paket Sikok: lenjer, kapal selam medium, kulit, dan adaan di piring hijau" />
+            <Picture src={sikokPhoto} formats={fmt} fallbackFormat="webp" widths={[320, 480, 600, 706]} sizes="(min-width: 1100px) 353px, (min-width: 640px) 60vw, calc(100vw - 80px)" alt="Paket Sikok: lenjer, kapal selam medium, kulit, dan adaan di piring hijau" />
           </div>
           <div>
             <h3>Paket Sikok</h3>
@@ -141,7 +141,7 @@ const fmt = ['avif', 'webp'] as const;
         <h2 id="cara-title">Makan sekarang, atau stok di rumah?</h2>
         <p>Empat cara pesan pempek kami. Pilih yang paling pas.</p>
         <div class="photo parallax">
-          <Picture src={caraPhoto} formats={fmt} widths={[360, 560, 768]} sizes="(min-width: 1100px) 420px, calc(108vw - 40px)" alt="Pempek frozen dalam kemasan vacuum" />
+          <Picture src={caraPhoto} formats={fmt} widths={[360, 400, 560, 768]} sizes="(min-width: 1440px) 384px, (min-width: 1100px) 27vw, calc(108vw - 40px)" alt="Pempek frozen dalam kemasan vacuum" />
         </div>
       </div>
       <ol class="opsi-grid stagger">
