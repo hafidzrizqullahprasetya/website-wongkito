@@ -3,7 +3,8 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import WaFloat from '../components/WaFloat.astro';
-import { site, SITE_URL } from '../data/site';
+import { site, SITE_URL, rupiah } from '../data/site';
+import { menu } from '../data/menu';
 
 interface Props {
   title: string;
@@ -16,6 +17,7 @@ const { title, description, home = false, noindex = false } = Astro.props;
 const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
 const canonical = new URL(cleanPath, SITE_URL).href;
 const ogImage = new URL('/og.jpg', SITE_URL).href;
+const prices = menu.map((m) => m.price);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -28,6 +30,8 @@ const jsonLd = {
   logo: `${SITE_URL}/icon-512.png`,
   telephone: site.phoneE164,
   servesCuisine: 'Pempek',
+  priceRange: `${rupiah(Math.min(...prices))}–${rupiah(Math.max(...prices))}`,
+  hasMenu: `${SITE_URL}/menu`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: site.address.street,
@@ -44,7 +48,7 @@ const jsonLd = {
     opens: site.hours.opens,
     closes: site.hours.closes,
   }],
-  sameAs: [site.instagramUrl, site.links.shopeeFood, site.links.goFood],
+  sameAs: [site.links.maps, site.instagramUrl, site.links.shopeeFood, site.links.goFood],
 };
 ---
 <!doctype html>
@@ -54,7 +58,13 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="id" href={canonical} />
+        <link rel="alternate" hreflang="x-default" href={canonical} />
+      </>
+    )}
     <meta name="theme-color" content="#760809" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
@@ -67,7 +77,7 @@ const jsonLd = {
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
