@@ -81,7 +81,14 @@ function navSpy() {
   sections.forEach((s) => io.observe(s));
 
   const pop = document.getElementById('nav-pop');
+  const toggle = document.querySelector<HTMLElement>('.nav-toggle');
   pop?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => pop.hidePopover?.()));
+  // Ikon hamburger jadi X; Escape dan ketuk di luar menutup lewat popover bawaan browser.
+  pop?.addEventListener('toggle', (ev) => {
+    const open = (ev as ToggleEvent).newState === 'open';
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Tutup navigasi' : 'Buka navigasi');
+  });
 }
 
 // Angka rating naik dari 0 saat terlihat.

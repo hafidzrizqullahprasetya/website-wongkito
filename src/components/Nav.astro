@@ -9,6 +9,7 @@ const base = home ? '' : '/';
 const links = [
   { id: 'menu', label: 'Menu' },
   { id: 'cara-pesan', label: 'Cara pesan' },
+  { id: 'frozen', label: 'Frozen & Acara' },
   { id: 'cerita', label: 'Cerita' },
   { id: 'kontak', label: 'Kontak' },
 ];
@@ -23,7 +24,7 @@ const links = [
       {links.map((l) => <a href={`${base}#${l.id}`} data-spy={l.id}>{l.label}</a>)}
     </nav>
     <a class="btn btn-solid nav-cta" href={`${base}#cara-pesan`}>Pesan sekarang</a>
-    <button class="nav-toggle" type="button" popovertarget="nav-pop" aria-label="Buka navigasi">
+    <button class="nav-toggle" type="button" popovertarget="nav-pop" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav-pop">
       <span></span><span></span><span></span>
     </button>
   </div>
