@@ -99,6 +99,7 @@ html.lenis, html.lenis body { height: auto; }
 /* Target anchor (main/section) menerima fokus program agar Tab berlanjut dari sana; bukan kontrol interaktif. */
 [data-anchor-target]:focus { outline: none; }
 
+.nowrap { white-space: nowrap; }
 .sr-only {
   position: absolute !important;
   width: 1px; height: 1px;
@@ -583,7 +584,7 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .frozen-photo { aspect-ratio: 520 / 695; }
   .kemasan { padding: 12px 32px; }
   .kemasan > div { grid-template-columns: 170px 1fr; gap: 20px; padding: 18px 0; }
-  .kemasan > div:last-child { display: grid; align-items: center; }
+  .kemasan > div:last-child { display: grid; align-items: center; gap: 20px; }
   .kemasan dt { font-size: 1.25rem; }
   .kemasan .harga { font-size: 1.75rem; }
   .masak { padding: 32px; }
