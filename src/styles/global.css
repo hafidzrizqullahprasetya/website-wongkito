@@ -902,27 +902,26 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   @supports (animation-timeline: view()) {
     .reveal { animation: rise linear both; }
     .stagger > * { animation: rise linear both; }
+    @media (max-width: 767px) { .stagger > * { animation: none; } }
     .parallax img { animation: parallax linear both; }
     .slow-zoom img { animation: zoom linear both; }
     .shift-dark { animation: to-maroon linear both; }
     /* Timeline dan range di rule terpisah (selektor lebih spesifik): minifier CSS
        melebur animation-timeline ke shorthand `animation`, yang tidak sah di browser. */
     html .reveal, html .stagger > *, html .parallax img, html .slow-zoom img, html .shift-dark { animation-timeline: view(); }
-    /* Rentang dalam px, bukan persen: elemen tinggi (mis. kartu label 760px) tidak tertahan pudar di layar pendek. */
-    html .reveal { animation-range: entry 0px entry 180px; }
-    html .stagger > * { animation-range: entry calc(var(--i, 0) * 40px) entry calc(160px + var(--i, 0) * 40px); }
+    /* Rentang pendek dalam px: selesai setelah 80px gulir, berapa pun tinggi elemennya. */
+    html .reveal, html .stagger > * { animation-range: entry 0px entry 80px; }
+    @media (min-width: 768px) {
+      html .stagger > * { animation-range: entry calc(var(--i, 0) * 16px) entry calc(80px + var(--i, 0) * 16px); }
+    }
     html .slow-zoom img { animation-range: cover 0% cover 100%; }
-    html .shift-dark { animation-range: entry 0px entry 220px; }
+    html .shift-dark { animation-range: entry 0px entry 60px; }
   }
 }
 /* Fallback IntersectionObserver (kelas .io dipasang oleh skrip bila view() tidak didukung) */
 @media (prefers-reduced-motion: no-preference) {
-  .io .reveal, .io .stagger > * {
-    opacity: 0; transform: translateY(28px);
-    transition: opacity .7s ease, transform .7s ease;
-    transition-delay: calc(var(--i, 0) * 80ms);
-  }
-  .io .reveal.is-in, .io .stagger > .is-in { opacity: 1; transform: none; }
+  .io .reveal, .io .stagger > * { transform: translateY(20px); transition: transform .5s ease; }
+  .io .reveal.is-in, .io .stagger > .is-in { transform: none; }
   .io .shift-dark { background-color: var(--krem); transition: background-color .8s ease; }
   .io .shift-dark.is-in { background-color: var(--maroon); }
 }
