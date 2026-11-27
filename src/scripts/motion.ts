@@ -394,18 +394,21 @@ function lightbox() {
   box.querySelector('.lb-close')?.addEventListener('click', () => box.close());
 }
 
-function init() {
-  anchors();
-  lightbox();
-  waFloat();
-  menuPager();
-  revealFallback();
-  navSpy();
-  countUp();
-  slider();
-}
+// Beri giliran ke browser di antara langkah supaya tidak ada satu long task besar.
+const yieldMain = () => new Promise<void>((r) => setTimeout(r, 0));
 
 export function boot() {
-  startLenis();
-  init();
+  // Langkah yang mengubah tampilan awal tetap dijalankan sebelum frame pertama.
+  revealFallback();
+  menuPager();
+  // Sisanya (termasuk Lenis yang membaca ukuran halaman) setelah frame pertama tergambar,
+  // supaya tidak memaksa layout sebelum hero tampil.
+  requestAnimationFrame(() =>
+    setTimeout(async () => {
+      for (const step of [startLenis, anchors, navSpy, waFloat, countUp, lightbox, slider]) {
+        step();
+        await yieldMain();
+      }
+    }, 0),
+  );
 }
