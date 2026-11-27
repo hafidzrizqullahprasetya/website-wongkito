@@ -946,6 +946,13 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .lb-close { right: 12px; }
 }
 
+/* HP: lightbox menutup layar penuh (navbar di belakang tidak terlihat), teks sedikit menjauh dari tombol WA. */
+@media (max-width: 767px) {
+  .lightbox[open] { background: var(--tinta); }
+  .lightbox::backdrop { background: var(--tinta); }
+  main p, main dd { padding-right: 12px; }
+}
+
 /* ---------- Landscape pendek: navbar lebih rendah ---------- */
 @media (orientation: landscape) and (max-height: 500px) {
   :root { --nav-h: 56px; }
