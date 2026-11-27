@@ -907,7 +907,13 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 /* Parallax kecil: skala 1.08 cukup menutup geseran ±3.5% tanpa membuka celah. */
 @keyframes parallax { from { transform: translateY(-3.5%) scale(1.08); } to { transform: translateY(3.5%) scale(1.08); } }
 @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.05); } }
-@keyframes to-maroon { from { background-color: var(--krem); } to { background-color: var(--maroon); } }
+/* Krem ke maroon: latar asli seksi tetap maroon (kontras teks selalu benar), lapisan krem di atasnya memudar. */
+@keyframes to-maroon { from { opacity: 1; } to { opacity: 0; } }
+.shift-dark { position: relative; isolation: isolate; }
+.shift-dark::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--krem); opacity: 0;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -916,25 +922,27 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
     @media (max-width: 767px) { .stagger > * { animation: none; } }
     .parallax img { animation: parallax linear both; }
     .slow-zoom img { animation: zoom linear both; }
-    .shift-dark { animation: to-maroon linear both; }
+    .shift-dark { view-timeline: --shift block; }
+    .shift-dark::before { animation: to-maroon linear both; }
     /* Timeline dan range di rule terpisah (selektor lebih spesifik): minifier CSS
        melebur animation-timeline ke shorthand `animation`, yang tidak sah di browser. */
-    html .reveal, html .stagger > *, html .parallax img, html .slow-zoom img, html .shift-dark { animation-timeline: view(); }
+    html .reveal, html .stagger > *, html .parallax img, html .slow-zoom img { animation-timeline: view(); }
+    html .shift-dark::before { animation-timeline: --shift; }
     /* Rentang pendek dalam px: selesai setelah 80px gulir, berapa pun tinggi elemennya. */
     html .reveal, html .stagger > * { animation-range: entry 0px entry 80px; }
     @media (min-width: 768px) {
       html .stagger > * { animation-range: entry calc(var(--i, 0) * 16px) entry calc(80px + var(--i, 0) * 16px); }
     }
     html .slow-zoom img { animation-range: cover 0% cover 100%; }
-    html .shift-dark { animation-range: entry 0px entry 60px; }
+    html .shift-dark::before { animation-range: entry 0px entry 60px; }
   }
 }
 /* Fallback IntersectionObserver (kelas .io dipasang oleh skrip bila view() tidak didukung) */
 @media (prefers-reduced-motion: no-preference) {
   .io .reveal, .io .stagger > * { transform: translateY(20px); transition: transform .5s ease; }
   .io .reveal.is-in, .io .stagger > .is-in { transform: none; }
-  .io .shift-dark { background-color: var(--krem); transition: background-color .8s ease; }
-  .io .shift-dark.is-in { background-color: var(--maroon); }
+  .io .shift-dark::before { opacity: 1; transition: opacity .6s ease; }
+  .io .shift-dark.is-in::before { opacity: 0; }
 }
 
 /* Elemen yang sedang memegang fokus keyboard tidak boleh tersamar animasi masuk. */
