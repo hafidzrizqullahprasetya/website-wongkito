@@ -938,6 +938,8 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .brand-name { font-size: 1.125rem; }
   .nav-toggle { width: 44px; height: 44px; }
   .nav-pop { max-height: calc(100svh - var(--nav-h) - 16px); overflow-y: auto; }
+  /* Foto dekoratif tidak lebih tinggi dari layar (subjeknya di tengah, aman di-crop). */
+  .cara .photo, .frozen-photo, .kolase .big, .banner .photo { aspect-ratio: auto; height: min(62svh, 320px); }
 }
 
 /* ---------- Landscape pendek (mis. 844x390): teks di samping foto ---------- */
