@@ -1,14 +1,20 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import logoUtama from '../assets/logos/logo-utama.png';
 import logoGelap from '../assets/logos/logo-latar-gelap.png';
 import logoBulat from '../assets/logos/logo-bulat.png';
 import logoKuning from '../assets/logos/logo-persegi-kuning.png';
 
 const slideFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/slides/*.png', { eager: true });
-const slides = Object.entries(slideFiles)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, mod]) => ({ n: Number(path.match(/slide-(\d+)/)?.[1]), img: mod.default }));
+const slides = await Promise.all(
+  Object.entries(slideFiles)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(async ([path, mod]) => ({
+      n: Number(path.match(/slide-(\d+)/)?.[1]),
+      img: mod.default,
+      full: (await getImage({ src: mod.default, width: mod.default.width, format: 'webp' })).src,
+    })),
+);
 
 const slideAlt: Record<number, string> = {
   1: 'Sampul panduan brand Pempek Asli Wong Kito',
@@ -78,9 +84,17 @@ const pdfUrl = '/unduh/panduan-brand-pempek-asli-wong-kito.pdf';
     <ul class="slides" id="slides" tabindex="0" aria-label="Halaman panduan brand" data-lenis-prevent-wheel>
       {slides.map((s) => (
         <li>
-          <Image src={s.img} alt={slideAlt[s.n] ?? `Halaman ${s.n} panduan brand`} widths={[320, 448, 640, 896]} sizes="(min-width: 1100px) 448px, 78vw" />
+          <button class="slide-open" type="button" data-full={s.full} aria-label={`Perbesar halaman ${s.n}: ${slideAlt[s.n] ?? 'panduan brand'}`}>
+            <Image src={s.img} alt={slideAlt[s.n] ?? `Halaman ${s.n} panduan brand`} widths={[320, 448, 640, 896]} sizes="(min-width: 1100px) 448px, 78vw" />
+          </button>
         </li>
       ))}
     </ul>
+    <dialog class="lightbox" id="slide-box" aria-label="Halaman panduan brand diperbesar">
+      <button class="lb-close" type="button" aria-label="Tutup">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+      </button>
+      <img alt="" width="960" height="540" />
+    </dialog>
   </div>
 </section>

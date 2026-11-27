@@ -732,7 +732,17 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   margin: 16px calc(-1 * var(--gutter)) 0; padding: 0 var(--gutter) 4px; scroll-padding-inline: var(--gutter);
 }
 .slides::-webkit-scrollbar { display: none; }
-.slides li { flex: none; width: min(78vw, 448px); scroll-snap-align: start; }
+.slides li { flex: none; width: min(78vw, 448px); scroll-snap-align: start; scroll-snap-stop: always; }
+.slide-open { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 10px; cursor: zoom-in; }
+.lightbox { width: min(96vw, 1200px); max-width: none; padding: 0; border: 0; background: transparent; overflow: visible; }
+.lightbox::backdrop { background: rgb(42 26 23 / .88); }
+.lightbox img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.lb-close {
+  position: absolute; top: -56px; right: 0; width: 48px; height: 48px; border-radius: 50%;
+  border: 0; background: var(--krem); color: var(--tinta); cursor: pointer; display: grid; place-items: center;
+}
+.lb-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.lightbox :focus-visible { outline-color: var(--emas); }
 .slides img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--garis); background: var(--garis); }
 @media (min-width: 768px) {
   .logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }

@@ -276,8 +276,27 @@ function waTuck() {
   });
 }
 
+// Lightbox slide panduan brand (dialog bawaan: Escape menutup, fokus kembali ke slide).
+function lightbox() {
+  const box = document.getElementById('slide-box') as HTMLDialogElement | null;
+  const img = box?.querySelector('img');
+  if (!box || !img) return;
+  document.querySelectorAll<HTMLButtonElement>('.slide-open').forEach((b) =>
+    b.addEventListener('click', () => {
+      img.src = b.dataset.full ?? '';
+      img.alt = b.querySelector('img')?.alt ?? '';
+      box.showModal();
+    }),
+  );
+  box.addEventListener('click', (ev) => {
+    if (ev.target === box) box.close();
+  });
+  box.querySelector('.lb-close')?.addEventListener('click', () => box.close());
+}
+
 function init() {
   anchors();
+  lightbox();
   waBubble();
   waTuck();
   menuPager();
