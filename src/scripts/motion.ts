@@ -337,14 +337,19 @@ function waFloat() {
 function lightbox() {
   const box = document.getElementById('slide-box') as HTMLDialogElement | null;
   const img = box?.querySelector('img');
-  if (!box || !img) return;
+  const wrap = box?.querySelector<HTMLElement>('.lb-scroll');
+  const full = box?.querySelector<HTMLAnchorElement>('.lb-full');
+  if (!box || !img || !wrap) return;
   document.querySelectorAll<HTMLButtonElement>('.slide-open').forEach((b) =>
     b.addEventListener('click', () => {
       img.src = b.dataset.full ?? '';
       img.alt = b.querySelector('img')?.alt ?? '';
+      if (full) full.href = img.src;
+      wrap.classList.remove('is-zoom');
       box.showModal();
     }),
   );
+  img.addEventListener('click', () => wrap.classList.toggle('is-zoom'));
   box.addEventListener('click', (ev) => {
     if (ev.target === box) box.close();
   });

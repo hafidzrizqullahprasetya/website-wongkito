@@ -12,7 +12,7 @@ const slides = await Promise.all(
     .map(async ([path, mod]) => ({
       n: Number(path.match(/slide-(\d+)/)?.[1]),
       img: mod.default,
-      full: (await getImage({ src: mod.default, width: mod.default.width, format: 'webp' })).src,
+      full: (await getImage({ src: mod.default, width: 1920, format: 'webp' })).src,
     })),
 );
 
@@ -94,7 +94,8 @@ const pdfUrl = '/unduh/panduan-brand-pempek-asli-wong-kito.pdf';
       <button class="lb-close" type="button" aria-label="Tutup">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
       </button>
-      <img alt="" width="960" height="540" />
+      <a class="lb-full" href="" target="_blank" rel="noopener">Buka gambar penuh</a>
+      <div class="lb-scroll"><img alt="" width="1920" height="1080" /></div>
     </dialog>
   </div>
 </section>
