@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-footer.png';
-import { site, waLink } from '../data/site';
+import { site, waLink, waText } from '../data/site';
 const year = 2026;
 ---
 <footer class="footer on-dark">
@@ -10,6 +10,17 @@ const year = 2026;
       <Image src={logo} alt="" width={96} height={96} densities={[1, 2]} />
       <p class="big">Rajanya <em>iwak asli</em></p>
       <p>{site.name}, berjualan sejak {site.since}.</p>
+    </div>
+    <div class="foot-order">
+      <div>
+        <h2>Pesan sekarang</h2>
+        <p>Lewat ShopeeFood, GoFood, atau WhatsApp untuk diantar atau ambil di dapur.</p>
+      </div>
+      <div class="foot-order-btns">
+        <a class="btn btn-gold btn-lg" href={waLink(waText.pesan)} rel="noopener" target="_blank">Pesan via WhatsApp</a>
+        <a class="btn btn-cream-line btn-lg" href={site.links.shopeeFood} rel="noopener" target="_blank">ShopeeFood</a>
+        <a class="btn btn-cream-line btn-lg" href={site.links.goFood} rel="noopener" target="_blank">GoFood</a>
+      </div>
     </div>
     <hr class="foot-line" />
     <div class="foot-info">
@@ -32,7 +43,7 @@ const year = 2026;
     </div>
     <div class="foot-bottom">
       <small>© {year} {site.name}</small>
-      <a class="btn btn-cream-line btn-lg" href="/brand">Unduh logo dan panduan brand</a>
+      <a class="foot-brand" href="/brand">Logo &amp; panduan brand untuk mitra</a>
     </div>
   </div>
 </footer>
