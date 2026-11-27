@@ -23,7 +23,7 @@ export const site = {
     country: 'ID',
   },
   geo: { lat: -7.769949, lng: 110.4316816 },
-  hours: { opens: '10:00', closes: '21:00', label: '10.00–21.00' },
+  hours: { opens: '09:00', closes: '21:00', label: '09.00–21.00' },
   halalNumber: 'ID34410030106261025',
   links: {
     shopeeFood: 'https://shopee.co.id/universal-link/now-food/shop/21436188',
