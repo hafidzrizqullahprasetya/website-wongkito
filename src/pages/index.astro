@@ -39,7 +39,7 @@ const fmt = ['avif', 'webp'] as const;
           <a class="btn btn-line btn-lg" href={waLink(waText.frozen)} rel="noopener" target="_blank">Pesan frozen via WhatsApp</a>
         </div>
         <ul class="facts">
-          <li class="fact"><strong><span aria-hidden="true">★ </span><span data-count="4.8">4,8</span></strong><span>127 penilaian di ShopeeFood</span></li>
+          <li class="fact"><strong><span aria-hidden="true">★ </span><span aria-hidden="true" data-count="4.8">4,8</span><span class="sr-only">Rating 4,8</span></strong><span>127 penilaian di ShopeeFood</span></li>
           <li class="fact"><strong>{site.hours.label}</strong><span>buka setiap hari</span></li>
           <li class="fact fact-halal">
             <Image src={halal} alt="Logo Halal Indonesia" width={31} height={54} densities={[1, 2]} loading="eager" />
@@ -254,11 +254,11 @@ const fmt = ['avif', 'webp'] as const;
     <div class="wrap">
       <h2 id="ulasan-title" class="reveal">Kata pembeli soal <em>rasanya</em></h2>
       <ul class="ratings reveal">
-        <li class="rating"><strong data-count="5.0">5,0</strong><span><span class="src">Google Maps</span><span class="sub">9 ulasan<span class="mob">, semuanya bintang 5</span></span></span></li>
-        <li class="rating"><strong data-count="4.8">4,8</strong><span><span class="src">ShopeeFood</span><span class="sub">127 penilaian</span></span></li>
+        <li class="rating"><strong><span aria-hidden="true" data-count="5.0">5,0</span><span class="sr-only">Rating 5,0</span></strong><span><span class="src">Google Maps</span><span class="sub">9 ulasan<span class="mob">, semuanya bintang 5</span></span></span></li>
+        <li class="rating"><strong><span aria-hidden="true" data-count="4.8">4,8</span><span class="sr-only">Rating 4,8</span></strong><span><span class="src">ShopeeFood</span><span class="sub">127 penilaian</span></span></li>
       </ul>
       <figure class="quote-card reveal">
-        <p class="stars" aria-label="Bintang 5">★★★★★</p>
+        <p class="stars"><span aria-hidden="true">★★★★★</span><span class="sr-only">Bintang 5</span></p>
         <blockquote><p>"Pempeknya enak, dagingnya berasa. Dengan kualitas yang premium tapi harga masih masuk, apalagi di kantong mahasiswa."</p></blockquote>
         <figcaption>Ulasan bintang 5 dari pembeli di Google Maps</figcaption>
       </figure>

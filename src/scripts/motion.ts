@@ -7,7 +7,29 @@ let lenis: Lenis | null = null;
 
 function startLenis() {
   if (lenis || reduced()) return;
-  lenis = new Lenis({ autoRaf: true, anchors: { offset: -72 }, lerp: 0.12 });
+  lenis = new Lenis({ autoRaf: true, lerp: 0.12 });
+}
+
+// Tautan ke #id di halaman yang sama: gulir (halus bila Lenis aktif) lalu pindahkan fokus
+// ke target, supaya skip link dan menu navbar juga berguna bagi pengguna keyboard.
+function anchors() {
+  document.addEventListener('click', (ev) => {
+    if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const a = (ev.target as Element).closest?.('a[href*="#"]') as HTMLAnchorElement | null;
+    if (!a || !a.hash || a.origin !== location.origin || a.pathname !== location.pathname) return;
+    const target = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!target) return;
+    ev.preventDefault();
+    history.pushState(null, '', a.hash);
+    if (!target.hasAttribute('tabindex')) {
+      target.setAttribute('tabindex', '-1');
+      target.setAttribute('data-anchor-target', '');
+    }
+    // Jarak navbar sticky diambil dari scroll-padding-top di CSS (Lenis dan scrollIntoView sama-sama membacanya).
+    if (lenis) lenis.scrollTo(target);
+    else target.scrollIntoView({ block: 'start' });
+    target.focus({ preventScroll: true });
+  });
 }
 
 // Fallback IntersectionObserver bila animation-timeline: view() belum didukung.
@@ -104,6 +126,7 @@ function slider() {
 }
 
 function init() {
+  anchors();
   revealFallback();
   navSpy();
   countUp();
