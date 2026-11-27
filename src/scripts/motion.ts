@@ -197,6 +197,7 @@ function menuPager() {
     page = Math.min(Math.max(page, 1), pages);
     items.forEach((el) => el.removeAttribute('data-off'));
     pager.hidden = pages <= 1;
+    grid.style.minHeight = '';
     if (pages <= 1) {
       pager.textContent = '';
       return;
