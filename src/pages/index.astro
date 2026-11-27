@@ -123,7 +123,7 @@ const fmt = ['avif', 'webp'] as const;
                 <p>{m.desc}</p>
               </div>
               <div class="row">
-                <span class="price">{rupiah(m.price)}</span>
+                <span class="price">{rupiah(m.price)}{m.unit && <span class="unit"> / {m.unit}</span>}</span>
                 <a class="btn btn-line btn-sm" href={waLink(waText.item(m.name))} rel="noopener" target="_blank" aria-label={`Pesan ${m.name} lewat WhatsApp`}>+ Pesan</a>
               </div>
             </div>

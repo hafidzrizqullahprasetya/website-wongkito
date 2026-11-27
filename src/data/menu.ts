@@ -35,6 +35,8 @@ export interface MenuItem {
   name: string;
   desc: string;
   price: number;
+  /** Satuan harga bila bukan per porsi, mis. 'biji'. */
+  unit?: string;
   image: ImageMetadata;
   cats: Category[];
 }
@@ -61,6 +63,6 @@ export const menu: MenuItem[] = [
   { name: 'Kapal Selam', desc: 'Satuan', price: 11000, image: kapalSelam, cats: ['satuan'] },
   { name: 'Kapal Selam Medium', desc: 'Satuan', price: 5000, image: kapalSelamMedium, cats: ['satuan'] },
   { name: 'Pempek Pistel', desc: 'Satuan', price: 1500, image: pistel, cats: ['satuan'] },
-  { name: 'Cireng Ayam Suwir', desc: 'Cireng isi ayam suwir', price: 1500, image: cirengAyam, cats: ['cireng'] },
-  { name: 'Cireng Keju', desc: 'Cireng isi keju', price: 1500, image: cirengKeju, cats: ['cireng'] },
+  { name: 'Cireng Ayam Suwir', desc: 'Cireng isi ayam suwir', price: 1500, unit: 'biji', image: cirengAyam, cats: ['cireng'] },
+  { name: 'Cireng Keju', desc: 'Cireng isi keju', price: 1500, unit: 'biji', image: cirengKeju, cats: ['cireng'] },
 ];
