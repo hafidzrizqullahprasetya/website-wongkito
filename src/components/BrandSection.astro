@@ -5,8 +5,6 @@ import logoGelap from '../assets/logos/logo-latar-gelap.png';
 import logoBulat from '../assets/logos/logo-bulat.png';
 import logoKuning from '../assets/logos/logo-persegi-kuning.png';
 
-// Slide 02 dan 08 belum dipasang: isinya masih menyebut bahan yang tidak boleh diklaim.
-// Pasang lagi setelah slide di FigCraft diperbarui.
 const slideFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/slides/*.png', { eager: true });
 const slides = Object.entries(slideFiles)
   .sort(([a], [b]) => a.localeCompare(b))
@@ -14,11 +12,13 @@ const slides = Object.entries(slideFiles)
 
 const slideAlt: Record<number, string> = {
   1: 'Sampul panduan brand Pempek Asli Wong Kito',
+  2: 'Data resmi: nama, tagline, produk, alamat dapur, dan kanal resmi',
   3: 'Logo utama untuk latar terang dan latar gelap',
   4: 'Varian logo untuk foto profil dan kemasan',
   5: 'Ruang aman dan ukuran minimum logo',
   6: 'Hal yang tidak boleh dilakukan pada logo',
   7: 'Lima warna brand: krem, maroon, emas, tinta, dan garis',
+  8: 'Dua font brand: Fraunces dan Plus Jakarta Sans',
   9: 'Gaya foto menu di piring hijau motif daun',
   10: 'Kanal resmi untuk mendapatkan logo',
 };
@@ -37,7 +37,7 @@ const Sub = asPage ? 'h2' : 'h3';
 // Di halaman /brand seksi ini isi utama di atas lipatan: tampil langsung tanpa animasi masuk.
 const rv = asPage ? '' : 'reveal';
 const st = asPage ? '' : 'stagger';
-const pdfUrl: string | null = null; // PDF panduan menunggu versi tanpa klaim bahan
+const pdfUrl = '/unduh/panduan-brand-pempek-asli-wong-kito.pdf';
 ---
 <section class="sec brand-sec" id="brand" aria-labelledby="brand-title">
   <div class="wrap">
@@ -48,7 +48,7 @@ const pdfUrl: string | null = null; // PDF panduan menunggu versi tanpa klaim ba
       </div>
       <div class="brand-btns">
         <a class="btn btn-solid btn-lg" href="/unduh/logo-pempek-asli-wong-kito.zip" download>Unduh semua logo (ZIP)</a>
-        {pdfUrl && <a class="btn btn-line btn-lg" href={pdfUrl} download>Unduh panduan PDF</a>}
+        <a class="btn btn-line btn-lg" href={pdfUrl} download>Unduh panduan PDF</a>
       </div>
     </div>
 

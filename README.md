@@ -60,5 +60,4 @@ Catatan: minifier CSS (lightningcss) melebur `animation-timeline` ke shorthand `
 
 ## Yang masih terbuka
 
-- Slide panduan 02 dan 08 serta PDF panduan belum dipasang karena masih menyebut bahan yang tidak boleh diklaim. Tombol "Unduh panduan PDF" disembunyikan sampai PDF diperbarui (`pdfUrl` di `BrandSection.astro`).
 - Data frozen (berat, tahan simpan, rute Paxel) menurut `docs/product/frozen.md` perlu dicek di dapur sebelum tayang.
