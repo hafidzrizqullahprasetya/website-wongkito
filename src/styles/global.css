@@ -314,12 +314,10 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 }
 
 /* ---------- Pita ---------- */
-.pita { height: 72px; position: relative; overflow: clip; display: grid; align-items: center; }
+.pita { height: 40px; position: relative; overflow: clip; display: grid; align-items: center; }
 .pita-band {
   width: calc(100% + 80px); margin-left: -40px;
   background: var(--maroon); color: var(--krem);
-  /* Turun ke kanan seperti desain (FigCraft -2° = searah jarum jam). */
-  transform: rotate(2deg);
   height: 40px; display: flex; align-items: center; overflow: hidden;
 }
 .marquee { display: flex; width: max-content; }
@@ -328,7 +326,7 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   font-size: 1.125rem; white-space: pre; padding-right: 0;
 }
 @media (min-width: 1100px) {
-  .pita { height: 112px; overflow-x: clip; overflow-y: visible; }
+  .pita { height: 60px; }
   .pita-band { height: 60px; }
   .marquee p { font-size: 1.625rem; }
 }
