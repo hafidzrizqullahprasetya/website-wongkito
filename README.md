@@ -18,7 +18,12 @@ Node 22.23.4 atau lebih baru (syarat Astro 7).
 
 ## Deploy (belum dilakukan)
 
-Cloudflare Pages: build command `npm run build`, output `dist`, env `NODE_VERSION=22`. `build.format: 'file'` menghasilkan `brand.html`; Cloudflare Pages menyajikannya di `/brand`.
+Self-host dengan Docker: `Dockerfile` (build `node:22-alpine`, serve `caddy:2-alpine`) dan `Caddyfile`.
+- Caddy menyajikan file `.br`/`.gz` yang dibuat saat build, `/_astro/*` di-cache 1 tahun (immutable), HTML `no-cache`, 404 ke `404.html`, plus header keamanan dasar dan CSP.
+- Stack Dockge: `~/Docker/wongkito-web/compose.yaml` (port `127.0.0.1:8096:80`). HTTPS diurus di depan (Cloudflare).
+- Uji lokal: `docker build -t wongkito-web:test . && docker run --rm -p 127.0.0.1:8080:80 wongkito-web:test`.
+
+Alternatif Cloudflare Pages: build command `npm run build`, output `dist`, env `NODE_VERSION=22`.
 
 ## Struktur
 
