@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const title = `Halaman tidak ditemukan · ${site.name}`;
+const description = 'Halaman yang dicari tidak ada. Kembali ke beranda Pempek Asli Wong Kito untuk melihat menu dan cara pesan.';
+---
+<Base title={title} description={description} noindex>
+  <section class="sec notfound" aria-labelledby="nf-title">
+    <div class="wrap">
+      <p class="eyebrow">404</p>
+      <h1 id="nf-title" class="h2">Halaman ini <em>tidak ada</em></h1>
+      <p class="lead">Mungkin tautannya salah ketik atau halamannya sudah dipindah.</p>
+      <div class="nf-btns">
+        <a class="btn btn-solid btn-lg" href="/">Kembali ke beranda</a>
+        <a class="btn btn-line btn-lg" href="/#menu">Lihat menu</a>
+      </div>
+    </div>
+  </section>
+</Base>

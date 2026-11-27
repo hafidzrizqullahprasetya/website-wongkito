@@ -767,6 +767,11 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .foot-bottom .btn { width: auto; }
 }
 
+/* ---------- 404 ---------- */
+.notfound .wrap { display: grid; gap: 20px; justify-items: start; min-height: 50vh; align-content: center; }
+.notfound .h2 em { color: var(--maroon); }
+.nf-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+
 /* ---------- Tombol WhatsApp melayang ----------
    Pengecualian design system (keputusan Hafidz 27 Nov): hijau khas WhatsApp, khusus tombol ini.
    Putih di atas #25D366 hanya 1,98:1, jadi ikon dan tepi tombol diberi garis hijau tua
