@@ -11,8 +11,9 @@ interface Props {
   description: string;
   home?: boolean;
   noindex?: boolean;
+  bare?: boolean;
 }
-const { title, description, home = false, noindex = false } = Astro.props;
+const { title, description, home = false, noindex = false, bare = false } = Astro.props;
 // build.format 'file' menghasilkan /index.html dan /brand.html; URL publiknya / dan /brand
 const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1') || '/';
 const canonical = new URL(cleanPath, SITE_URL).href;
@@ -114,15 +115,15 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': home ? [website, re
   </head>
   <body>
     <a class="skip" href="#isi">Langsung ke isi</a>
-    <Nav home={home} />
+    {!bare && <Nav home={home} />}
     <main id="isi">
       <slot />
     </main>
-    <Footer />
-    <WaFloat />
-    <script>
+    {!bare && <Footer />}
+    {!bare && <WaFloat />}
+    {!bare && <script>
       import { boot } from '../scripts/motion';
       boot();
-    </script>
+    </script>}
   </body>
 </html>

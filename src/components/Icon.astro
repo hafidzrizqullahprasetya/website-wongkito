@@ -3,8 +3,10 @@ import shopee from '../icons/shopee.svg?raw';
 import gojek from '../icons/gojek.svg?raw';
 import googlemaps from '../icons/googlemaps.svg?raw';
 import whatsapp from '../icons/whatsapp.svg?raw';
+import instagram from '../icons/instagram.svg?raw';
+import tiktok from '../icons/tiktok.svg?raw';
 
-const icons = { shopee, gojek, googlemaps, whatsapp } as const;
+const icons = { shopee, gojek, googlemaps, whatsapp, instagram, tiktok } as const;
 interface Props { name: keyof typeof icons }
 const svg = icons[Astro.props.name]
   .replace(/<title>.*?<\/title>/, '')

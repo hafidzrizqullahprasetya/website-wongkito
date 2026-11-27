@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import logo from '../assets/brand/logo-nav.png';
+import { site, waLink, waText } from '../data/site';
+
+const title = `Pesan, menu, dan lokasi · ${site.name}`;
+const description = `Semua tautan ${site.name} di satu tempat: pesan via WhatsApp, ShopeeFood, GoFood, lihat menu dan harga, serta lokasi gerai di Maguwoharjo, Sleman.`;
+
+const ext = { rel: 'noopener', target: '_blank' } as const;
+---
+<Base title={title} description={description} bare>
+  <section class="linkpage" aria-labelledby="link-title">
+    <div class="lk-wrap">
+      <header class="lk-head">
+        <Picture src={logo} formats={['avif', 'webp']} fallbackFormat="webp" alt="" width={96} height={96} densities={[1, 2]} loading="eager" />
+        <h1 id="link-title">{site.name}</h1>
+        <p><span>Pempek · Maguwoharjo, Sleman</span><span>{site.hours.label} setiap hari</span></p>
+      </header>
+      <ul class="lk-list">
+        <li><a class="btn btn-lg lk-wa" href={waLink(waText.pesan)} {...ext}><Icon name="whatsapp" />Pesan via WhatsApp</a></li>
+        <li><a class="btn btn-lg btn-solid" href={site.links.shopeeFood} {...ext}><Icon name="shopee" />ShopeeFood</a></li>
+        <li><a class="btn btn-lg btn-solid" href={site.links.goFood} {...ext}><Icon name="gojek" />GoFood</a></li>
+        <li><a class="btn btn-lg btn-solid" href="/menu">Menu &amp; harga</a></li>
+        <li><a class="btn btn-lg btn-line" href={site.links.mapsBio} {...ext}><Icon name="googlemaps" />Lokasi gerai</a></li>
+        <li><a class="btn btn-lg btn-line" href={site.links.review} {...ext}>Tulis ulasan Google</a></li>
+      </ul>
+      <ul class="lk-social" aria-label="Media sosial">
+        <li><a href={site.tiktokUrl} aria-label={`TikTok ${site.instagram} (tab baru)`} {...ext}><Icon name="tiktok" /></a></li>
+        <li><a href={site.instagramUrl} aria-label={`Instagram ${site.instagram} (tab baru)`} {...ext}><Icon name="instagram" /></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

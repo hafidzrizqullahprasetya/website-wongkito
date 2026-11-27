@@ -1054,6 +1054,29 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .nav-toggle span { background: ButtonText; }
 }
 
+/* ---------- Halaman /link (tautan di bio) ---------- */
+.linkpage { min-height: 100svh; padding: 40px 0 48px; }
+.lk-wrap { width: min(100% - 2 * var(--gutter), 480px); margin-inline: auto; }
+.lk-head { display: grid; justify-items: center; gap: 8px; text-align: center; margin-bottom: 28px; }
+.lk-head img { width: 96px; height: 96px; }
+.lk-head h1 { font-size: 1.75rem; line-height: 1.15; color: var(--maroon); }
+.lk-head p { font-size: 0.9375rem; line-height: 1.5; color: var(--tinta-70); }
+.lk-head p span { display: block; }
+.lk-list, .lk-social { list-style: none; margin: 0; padding: 0; }
+.lk-list { display: grid; gap: 12px; }
+.lk-list .btn { width: 100%; min-height: 56px; padding-inline: 16px; }
+.lk-list .btn svg { width: 22px; height: 22px; flex: none; fill: currentColor; }
+.lk-wa { background: #25d366; border-color: #25d366; color: var(--tinta); }
+.lk-wa:hover { background: #1fbb5a; border-color: #1fbb5a; }
+.lk-social { display: flex; justify-content: center; gap: 8px; margin-top: 28px; }
+.lk-social a {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 50%; color: var(--maroon);
+  border: 1.5px solid var(--maroon); transition: background-color .2s;
+}
+.lk-social a:hover { background: #f6ead9; }
+.lk-social svg { width: 22px; height: 22px; fill: currentColor; }
+
 /* Halaman pindah: View Transitions lintas dokumen bawaan browser */
 @view-transition { navigation: auto; }
 .nav { view-transition-name: nav; }

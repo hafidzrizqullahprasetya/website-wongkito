@@ -33,6 +33,9 @@ export const site = {
     goFood:
       'https://gofood.co.id/yogyakarta/restaurant/pempek-asli-wong-kito-gondangan-no-8a-maguwoharjo-278e16a3-b100-43a8-b3d2-3427885135db',
     maps: 'https://maps.google.com/?cid=3604391274920221399',
+    // Tautan pendek yang dipakai di bio Instagram; tujuannya tempat yang sama dengan `maps`.
+    mapsBio: 'https://maps.app.goo.gl/p858m5k1jRjUNPAn8',
+    review: 'https://g.page/r/CdcaI4XEXgUyEBM/review',
   },
 };
 
