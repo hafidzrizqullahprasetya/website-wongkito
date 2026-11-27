@@ -55,11 +55,11 @@ export interface MenuItem {
 
 // Harga gerai: Pempek_Asli_Wong_Kito/data/pricing/menu_offline_prices.csv (kolom harga_offline).
 // Paketan Gajian dan Frozen Kapal Selam ada di docs/business/keputusan_harga_2026-11-28.md (belum di CSV offline).
-// Deskripsi lima menu andalan dari desain FigCraft; sisanya isi paket dari nama menu di CSV.
+// Deskripsi hanya jumlah dan jenis pempek dalam paket (dari nama menu di CSV), tanpa bahan atau isi kuah.
 export const menu: MenuItem[] = [
-  { name: 'Tekwan', desc: 'Kuah kaldu udang, tekwan tenggiri, jamur kuping, bengkuang', price: 11000, image: tekwan, cats: ['andalan', 'berkuah'] },
+  { name: 'Tekwan', desc: 'Menu berkuah', price: 11000, image: tekwan, cats: ['andalan', 'berkuah'] },
   { name: 'Paket Tekwan + Model Tahu', desc: 'Tekwan dan model tahu dalam satu paket', price: 22500, image: paketTekwanModelTahu, cats: ['andalan', 'paket'] },
-  { name: 'Model Tahu', desc: 'Tahu isi adonan ikan dalam kuah udang', price: 12000, image: modelTahu, cats: ['andalan', 'berkuah'] },
+  { name: 'Model Tahu', desc: 'Menu berkuah', price: 12000, image: modelTahu, cats: ['andalan', 'berkuah'] },
   { name: 'Paket Limo', isi: 7, desc: '3 lenjer, 2 telur kecil, adaan, dan kulit', price: 24000, image: paketLimo, cats: ['andalan', 'paket'] },
   { name: 'Paketan Gajian', isi: 9, desc: '3 lenjer, 2 telur kecil, 2 adaan, dan 2 kulit', price: 31000, cats: ['paket'] },
   { name: 'Paket Sikok', isi: 4, desc: 'Lenjer, kapal selam medium, kulit, dan adaan', price: 15000, image: paketSikok, cats: ['paket'] },
