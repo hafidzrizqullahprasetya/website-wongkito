@@ -57,3 +57,25 @@ Tinggi kartu mengikuti isi: desktop 268px -> 145-166px, jarak deskripsi ke harga
 
 ## Screenshot
 `docs/screenshots/siap-tayang/{beranda,brand}-<lebar>x<tinggi>-{layar1,penuh}.jpg` untuk 1920x1080, 1440x900, 1280x800, 1024x768, 768x1024, 390x844, 360x740, 844x390; `kartu/` (sebelum/sesudah 1440, 1280, 390); `hp/` (gelembung, landscape atas/ujung, lightbox, navbar landscape).
+
+---
+
+# Polesan akhir (verifikasi 5a4a6f6)
+
+| No | Hasil |
+|---|---|
+| 1 | Pager hanya bila kategori > 9 item: Satuan (7) tampil utuh, Paket (10) tetap 6+4, Semua tanpa pager. |
+| 2 | Judul menu satu baris di 360-1920; di < 640px "Semua" memakai judul "Semua menu". Posisi chip tidak bergeser antar kategori (diukur). |
+| 3 | Chip turun ke 2 baris di HP (3+3), tidak ada yang tersembunyi; desktop tetap satu baris. |
+| 4 | "Rp3.500 / biji" sebaris dengan harga, harga dan "+ Pesan" sebaris di semua kartu 360-1920; deskripsi "Pempek satuan". |
+| 5 | "Isi 4 pempek: lenjer, kapal selam medium, …" huruf kecil setelah titik dua. |
+| 6 | Harga ke "+ Pesan" berjarak 10px di semua kartu; foto di tengah vertikal (sisa ruang maks 1-19px di 1440/1920/1100); banner Andalan 320px di 1100-1920, "+ Pesan" 24px setelah harga di 1024-1920. |
+| 7 | Statistik hero tidak pecah: 1100-1279 dua baris (rating+jam, Halal di bawah), mulai 1280 satu baris. |
+| 8 | Lightbox HP: latar pekat menutup navbar, X tidak bertumpuk dengan hamburger. |
+| 9 | Teks di HP diberi padding kanan 12px. |
+| 10 | PDF web 9,3 MB -> 2,5 MB (gambar 120 ppi, teks tetap vektor, judul tetap). PDF di repo Pempek_Asli_Wong_Kito tidak diubah di putaran ini. |
+| 11 | /brand/ -> 301 Location: /brand; query string ikut dibawa (/brand/?utm=… -> /brand?utm=…). |
+
+Audit 1920/1440/1280/1024/390/360/844x390/800x360 untuk / dan /brand: axe AA 0, console bersih, tanpa teks terpotong/tombol pecah/tumpang tindih/scroll horizontal; tombol WA 0 tumpang tindih (360/390/800x360/1440). Lighthouse mobile beranda 97-99/100/100/100, /brand 100x4. JS 9,0 KB gzip. Container sementara lulus lalu dihapus.
+
+Screenshot: `docs/screenshots/siap-tayang/` (per viewport, termasuk 800x360) dan `docs/screenshots/siap-tayang/polesan-akhir/` (menu Andalan/Satuan 390/1280/1440, hero 1100/1280, lightbox HP).
