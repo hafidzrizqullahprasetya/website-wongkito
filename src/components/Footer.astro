@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import logo from '../assets/brand/logo-footer.png';
 import { site, waLink, waText } from '../data/site';
 const year = 2026;
@@ -7,7 +7,7 @@ const year = 2026;
 <footer class="footer on-dark">
   <div class="wrap">
     <div class="foot-tag reveal">
-      <Image src={logo} alt="" width={96} height={96} densities={[1, 2]} />
+      <Picture src={logo} formats={['avif', 'webp']} fallbackFormat="webp" alt="" width={96} height={96} densities={[1, 2]} />
       <p class="big">Rajanya <em>iwak asli</em></p>
       <p>{site.name}, berjualan sejak {site.since}.</p>
     </div>

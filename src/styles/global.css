@@ -78,6 +78,8 @@ body {
 }
 img, svg { display: block; max-width: 100%; }
 picture { display: contents; }
+/* <source> ikut jadi item grid/flex saat <picture> display: contents; jangan sampai menambah gap. */
+picture > source { display: none; }
 a { color: inherit; }
 h1, h2, h3, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }

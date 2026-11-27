@@ -1,5 +1,5 @@
 ---
-import { Image, Picture } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { site, waLink, waText, rupiah } from '../data/site';
@@ -41,7 +41,7 @@ const fmt = ['avif', 'webp'] as const;
           <li class="fact"><strong><span aria-hidden="true">★ </span><span aria-hidden="true" data-count="4.8">4,8</span><span class="sr-only">Rating 4,8</span></strong><span>127 penilaian di ShopeeFood</span></li>
           <li class="fact"><strong>{site.hours.label}</strong><span>buka setiap hari</span></li>
           <li class="fact fact-halal">
-            <Image src={halal} alt="Logo Halal Indonesia" width={31} height={54} densities={[1, 2]} loading="eager" />
+            <Picture src={halal} formats={fmt} fallbackFormat="webp" alt="Logo Halal Indonesia" width={31} height={54} densities={[1, 2]} loading="eager" />
             <div><strong>Halal</strong><span>sudah bersertifikat</span></div>
           </li>
         </ul>
