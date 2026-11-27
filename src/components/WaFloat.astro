@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { waLink, waText } from '../data/site';
+const href = waLink(waText.tanya);
+---
+<div class="wa-float">
+  <p class="wa-bubble" id="wa-bubble" hidden>
+    <a class="wa-bubble-link" href={href} target="_blank" rel="noopener">Ada pertanyaan? <span>Chat kami di WhatsApp</span></a>
+    <button class="wa-bubble-close" type="button" aria-label="Tutup pesan">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" /></svg>
+    </button>
+  </p>
+  <a class="wa-fab" href={href} target="_blank" rel="noopener" aria-label="Chat WhatsApp Pempek Asli Wong Kito (tab baru)">
+    <Icon name="whatsapp" />
+  </a>
+</div>

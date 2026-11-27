@@ -39,6 +39,7 @@ export function waLink(text?: string) {
 }
 
 export const waText = {
+  tanya: 'Halo Wong Kito, saya mau tanya.',
   frozen: 'Halo, saya mau pesan pempek frozen.',
   acara: 'Halo, saya mau tanya paket tampah untuk acara.',
   item: (name: string) => `Halo, saya mau pesan ${name}.`,

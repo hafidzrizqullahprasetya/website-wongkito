@@ -193,8 +193,86 @@ function menuPager() {
   render();
 }
 
+// Gelembung "Ada pertanyaan?" di samping tombol WA: muncul setelah 3 detik atau setelah
+// melewati hero, bisa ditutup (diingat selama sesi). Tanpa JS hanya tombolnya yang tampil.
+function waBubble() {
+  const bubble = document.getElementById('wa-bubble');
+  if (!bubble) return;
+  const KEY = 'wk-wa-bubble-closed';
+  try {
+    if (sessionStorage.getItem(KEY) === '1') return;
+  } catch {}
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const limit = hero ? hero.offsetTop + hero.offsetHeight : innerHeight / 2;
+  const show = () => {
+    clearTimeout(timer);
+    removeEventListener('scroll', onScroll);
+    bubble.hidden = false;
+    bubble.classList.add('is-in');
+    bubble.parentElement?.classList.add('is-ping');
+    refreshTuck();
+  };
+  const onScroll = () => {
+    if (scrollY > limit) show();
+  };
+  const timer = setTimeout(show, 3000);
+  addEventListener('scroll', onScroll, { passive: true });
+  bubble.querySelector('button')?.addEventListener('click', () => {
+    bubble.hidden = true;
+    refreshTuck();
+    try {
+      sessionStorage.setItem(KEY, '1');
+    } catch {}
+    bubble.parentElement?.querySelector<HTMLElement>('.wa-fab')?.focus();
+  });
+}
+
+// Tombol WA menyingkir selama ada tombol halaman di area pojok kanan bawah,
+// supaya CTA lebar penuh di layar sempit tidak tertutup.
+let refreshTuck = () => {};
+function waTuck() {
+  const float = document.querySelector<HTMLElement>('.wa-float');
+  if (!float || !('IntersectionObserver' in window)) return;
+  const bubble = document.getElementById('wa-bubble');
+  const targets = document.querySelectorAll<HTMLElement>('main .btn, main .chip, footer .btn, .pager button');
+  // Tombol yang sedang berada di pita bawah layar, dengan tepi kanannya (tidak berubah saat scroll vertikal).
+  const rights = new Map<Element, number>();
+  let io: IntersectionObserver | null = null;
+  refreshTuck = () => {
+    const f = float.getBoundingClientRect();
+    const left = bubble && !bubble.hidden ? Math.min(f.left, bubble.getBoundingClientRect().left) : f.left;
+    let hit = false;
+    for (const r of rights.values()) if (r > left - 8) hit = true;
+    float.classList.toggle('is-tucked', hit);
+  };
+  const setup = () => {
+    io?.disconnect();
+    rights.clear();
+    const band = 16 + 56 + 16; // tinggi zona tombol WA
+    io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) rights.set(e.target, e.boundingClientRect.right);
+          else rights.delete(e.target);
+        }
+        refreshTuck();
+      },
+      { rootMargin: `-${Math.max(innerHeight - band, 0)}px 0px 0px 0px` },
+    );
+    targets.forEach((t) => io!.observe(t));
+  };
+  setup();
+  let t = 0;
+  addEventListener('resize', () => {
+    clearTimeout(t);
+    t = window.setTimeout(setup, 200);
+  });
+}
+
 function init() {
   anchors();
+  waBubble();
+  waTuck();
   menuPager();
   revealFallback();
   navSpy();

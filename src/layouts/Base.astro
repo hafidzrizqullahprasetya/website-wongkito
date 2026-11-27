@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import WaFloat from '../components/WaFloat.astro';
 import { site, SITE_URL } from '../data/site';
 
 interface Props {
@@ -83,6 +84,7 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
+    <WaFloat />
     <script>
       import { boot } from '../scripts/motion';
       boot();
