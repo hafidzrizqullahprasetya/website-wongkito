@@ -395,14 +395,15 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 .featured .btn-gold { border-radius: 10px; min-height: 48px; padding: 10px 20px; font-size: 0.9375rem; }
 .card {
   background: var(--putih); border: 1px solid var(--garis); border-radius: 16px;
-  padding: 10px; display: flex; gap: 12px;
+  padding: 10px; display: flex; align-items: flex-start; gap: 12px;
 }
+/* Foto persegi yang terisi piring (cutout), tinggi kartu mengikuti isi. */
 .card .photo {
-  flex: none; width: clamp(88px, 26vw, 112px); background: var(--krem); border-radius: 10px;
-  display: grid; place-items: center; padding: 6px; align-self: stretch; min-height: 132px;
+  flex: none; width: clamp(88px, 26vw, 104px); aspect-ratio: 1; background: var(--krem); border-radius: 10px;
+  display: grid; place-items: center; padding: 4px;
 }
-.card .photo img { width: 100%; max-width: 100px; height: auto; aspect-ratio: 1; object-fit: contain; }
-.card .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 4px 4px 4px 0; }
+.card .photo img { width: 100%; height: 100%; object-fit: contain; }
+.card .txt { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; padding: 2px 2px 2px 0; }
 .card h3 { font-size: 1.25rem; line-height: 1.25; }
 .card p { font-size: 0.875rem; line-height: 1.45; color: var(--tinta-70); margin-top: 8px; }
 .card .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 6px; }
@@ -421,27 +422,24 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .featured p { font-size: 1rem; margin-top: 0; }
   .featured .price { font-size: 2rem; }
   .featured .row { margin-top: 0; }
-  .card { border-radius: 20px; padding: 12px; gap: 20px; min-height: 268px; }
-  .card .photo { width: 160px; border-radius: 12px; padding: 8px; }
-  .card .photo img { width: 100%; max-width: none; height: auto; max-height: 180px; aspect-ratio: auto; }
-  .card .txt { padding: 12px 0 8px; }
+  .card { border-radius: 20px; padding: 12px; gap: 16px; }
+  .card .photo { width: clamp(104px, calc(104px + (100vw - 1280px) / 4.5), 140px); border-radius: 12px; padding: 6px; }
+  .card .txt { padding: 4px 0 0; }
   .card h3 { font-size: 1.5rem; }
   .card p { margin-top: 6px; line-height: 1.5; }
   .card .price { font-size: 1.375rem; }
   .card .btn-sm { font-size: 0.9375rem; padding-inline: 14px; }
 }
-/* 1100-1279: dua kolom, kartu unggulan selebar penuh; mulai 1280: tiga kolom seperti desain. */
-@media (min-width: 1100px) and (max-width: 1279px) {
-  .featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 28px; row-gap: 12px; align-items: end; }
-  .featured .photo { grid-row: span 2; align-self: center; margin-bottom: 0; }
-  .featured .row { align-self: start; }
+/* Desktop: kartu unggulan jadi banner selebar penuh (Andalan: unggulan + 2x2 kartu ringkas,
+   tanpa ruang kosong); kategori lain tiga kolom mulai 1280. */
+@media (min-width: 1100px) {
+  .featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto; column-gap: 40px; row-gap: 16px; align-items: end; padding: 24px 40px 24px 24px; }
+  .featured .photo { grid-row: span 2; align-self: center; margin-bottom: 0; aspect-ratio: 353 / 240; }
+  .featured .row { align-self: start; justify-content: flex-start; gap: 24px; }
 }
 @media (min-width: 1280px) {
   .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .menu:has(#f-andalan:checked) .menu-grid { grid-template-columns: minmax(0, 409fr) minmax(0, 412fr) minmax(0, 412fr); }
-  .featured { grid-row: span 2; }
-  .card { gap: 16px; }
-  .card .photo { width: clamp(112px, calc(112px + (100vw - 1280px) / 3.4), 160px); }
+  .menu:has(#f-andalan:checked) .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* filter: sembunyikan kartu yang tidak cocok dengan kategori terpilih */
