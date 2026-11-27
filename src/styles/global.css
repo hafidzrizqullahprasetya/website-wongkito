@@ -256,6 +256,15 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   font-size: clamp(3.25rem, 6.2vw - 0.25rem, 6rem);
   line-height: 1; margin-bottom: 24px;
 }
+.hero-kicker {
+  display: block; margin-bottom: 8px;
+  font-family: var(--sans); font-size: 0.8125rem; font-weight: 700; line-height: 1.35;
+  letter-spacing: 0; text-wrap: balance;
+}
+/* HP: satu baris kecil supaya tombol pesan tetap di layar pertama; mulai tablet jadi eyebrow. */
+@media (min-width: 768px) {
+  .hero-kicker { margin-bottom: 16px; font-size: 0.875rem; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; }
+}
 .hero-lead { font-size: clamp(1.0625rem, 0.25vw + 1rem, 1.25rem); line-height: 1.6; max-width: 500px; margin-bottom: 24px; }
 .hero-cta { display: grid; gap: 12px; margin-bottom: 24px; }
 .hero-cta .btn { width: 100%; }
