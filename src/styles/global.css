@@ -290,7 +290,7 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
     display: grid; grid-template-columns: minmax(0, 616fr) minmax(0, 640fr); gap: 24px; align-items: center;
   }
   .hero-text { order: 0; }
-  .hero-visual { order: 1; background: none; border-radius: 0; aspect-ratio: auto; height: 720px; }
+  .hero-visual { order: 1; background: none; border-radius: 0; aspect-ratio: auto; height: 720px; max-height: none; }
   /* Blob, bidang maroon ke tepi kanan layar, dan piring sama-sama menempel ke kolom visual
      (desain 1440: kolom 640px, blob mulai 104px dari kiri kolom, piring top 110px). */
   .hero-visual::before {
