@@ -17,6 +17,7 @@ import paketMusi from '../assets/menu/paket-musi.png';
 import paketSikok from '../assets/menu/paket-sikok.png';
 import paketTigo from '../assets/menu/paket-tigo.png';
 import paketUlu from '../assets/menu/paket-ulu.png';
+import pempekKeriting from '../assets/menu/pempek-keriting.png';
 import pistel from '../assets/menu/pistel.png';
 import tekwan from '../assets/menu/tekwan.png';
 import telokKecik from '../assets/menu/telok-kecik.png';
@@ -68,6 +69,7 @@ export const menu: MenuItem[] = [
   { name: 'Kapal Selam', desc: 'Pempek satuan', price: 11000, unit: 'biji', image: kapalSelam, cats: ['satuan'] },
   { name: 'Kapal Selam Medium', desc: 'Pempek satuan', price: 5000, unit: 'biji', image: kapalSelamMedium, cats: ['satuan'] },
   { name: 'Pempek Pistel', desc: 'Pempek satuan', price: 1500, unit: 'biji', image: pistel, cats: ['satuan'] },
+  { name: 'Pempek Keriting', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: pempekKeriting, cats: ['satuan'] },
   { name: 'Cireng Ayam Suwir', desc: 'Cireng isi ayam suwir', price: 1500, unit: 'biji', image: cirengAyam, cats: ['cireng'] },
   { name: 'Cireng Keju', desc: 'Cireng isi keju', price: 1500, unit: 'biji', image: cirengKeju, cats: ['cireng'] },
 ];

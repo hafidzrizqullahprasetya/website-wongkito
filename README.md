@@ -33,7 +33,7 @@ src/
 ├── layouts/Base.astro  head SEO, Open Graph, JSON-LD Restaurant, navbar, footer
 ├── components/       Nav, Footer, BrandSection, Icon
 ├── data/site.ts      data resmi gerai (alamat, WA, jam, tautan kanal)
-├── data/menu.ts      21 menu + harga gerai
+├── data/menu.ts      22 menu + harga gerai
 ├── scripts/motion.ts Lenis, fallback IntersectionObserver, navbar aktif, count-up, tombol carousel
 ├── styles/global.css token warna, layout, animasi
 ├── assets/           foto (export FigCraft), cutout menu, slide panduan, logo
