@@ -26,8 +26,7 @@ export const site = {
   hours: { opens: '10:00', closes: '21:00', label: '10.00–21.00' },
   halalNumber: 'ID34410030106261025',
   links: {
-    // TODO: tautan toko ShopeeFood belum ada di repo; ganti dengan link toko resmi.
-    shopeeFood: 'https://shopee.co.id/',
+    shopeeFood: 'https://shopee.co.id/universal-link/now-food/shop/21436188',
     goFood:
       'https://gofood.co.id/yogyakarta/restaurant/pempek-asli-wong-kito-gondangan-no-8a-maguwoharjo-278e16a3-b100-43a8-b3d2-3427885135db',
     maps: 'https://maps.google.com/?cid=3604391274920221399',
