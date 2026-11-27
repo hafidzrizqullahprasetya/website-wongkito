@@ -304,8 +304,10 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   font-size: 1.125rem; white-space: pre; padding-right: 0;
 }
 @media (min-width: 1100px) {
-  .pita { height: 112px; }
-  .pita-band { height: 60px; }
+  /* Pita naik menutupi tepi bawah bentuk maroon hero: tanpa irisan krem di antara keduanya.
+     Garis krem atas-bawah memisahkan pita dari bentuk maroon di belakangnya. */
+  .pita { height: 112px; margin-top: -2.4vw; z-index: 1; overflow-x: clip; overflow-y: visible; }
+  .pita-band { height: 68px; border-block: 4px solid var(--krem); box-sizing: border-box; }
   .marquee p { font-size: 1.625rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
