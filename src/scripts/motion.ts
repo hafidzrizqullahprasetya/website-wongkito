@@ -193,7 +193,8 @@ function menuPager() {
     const cat = menu.querySelector<HTMLInputElement>('input[name="kategori"]:checked')?.value ?? 'andalan';
     const size = wide.matches ? 6 : Infinity;
     const list = items.filter((el) => (el.dataset.cats ?? '').split(' ').includes(cat));
-    const pages = cat === 'andalan' || cat === 'semua' ? 1 : Math.ceil(list.length / size);
+    // Pager hanya untuk daftar panjang (> 9 item); daftar pendek ditampilkan utuh.
+    const pages = cat === 'andalan' || cat === 'semua' || list.length <= 9 ? 1 : Math.ceil(list.length / size);
     page = Math.min(Math.max(page, 1), pages);
     items.forEach((el) => el.removeAttribute('data-off'));
     pager.hidden = pages <= 1;
