@@ -179,12 +179,13 @@ function menuPager() {
   const items = [...grid.children] as HTMLElement[];
   const wide = matchMedia('(min-width: 640px)');
   let page = 1;
+  let firstH = 0;
 
   const render = (fromPager = false) => {
     const cat = menu.querySelector<HTMLInputElement>('input[name="kategori"]:checked')?.value ?? 'andalan';
     const size = wide.matches ? 6 : Infinity;
     const list = items.filter((el) => (el.dataset.cats ?? '').split(' ').includes(cat));
-    const pages = cat === 'andalan' ? 1 : Math.ceil(list.length / size);
+    const pages = cat === 'andalan' || cat === 'semua' ? 1 : Math.ceil(list.length / size);
     page = Math.min(Math.max(page, 1), pages);
     items.forEach((el) => el.removeAttribute('data-off'));
     pager.hidden = pages <= 1;
@@ -195,6 +196,9 @@ function menuPager() {
     list.forEach((el, i) => {
       if (Math.floor(i / size) + 1 !== page) el.setAttribute('data-off', '');
     });
+    // Tinggi grid dikunci setinggi halaman pertama supaya pager tidak melompat di halaman terakhir.
+    if (page === 1) firstH = grid.offsetHeight;
+    else if (firstH) grid.style.minHeight = `${firstH}px`;
     const from = (page - 1) * size + 1;
     const to = Math.min(page * size, list.length);
     const btn = (label: string, go: number, aria: string, extra = '') =>
@@ -230,6 +234,7 @@ function menuPager() {
   menu.addEventListener('change', (ev) => {
     if ((ev.target as HTMLInputElement).name !== 'kategori') return;
     page = 1;
+    firstH = 0;
     render();
   });
   wide.addEventListener('change', () => render());
