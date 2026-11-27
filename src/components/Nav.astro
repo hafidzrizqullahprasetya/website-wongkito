@@ -9,7 +9,7 @@ const base = home ? '' : '/';
 const links = [
   { id: 'menu', label: 'Menu' },
   { id: 'cara-pesan', label: 'Cara pesan' },
-  { id: 'frozen', label: 'Frozen & Acara' },
+  { id: 'frozen', label: 'Frozen & Acara', also: 'acara' },
   { id: 'cerita', label: 'Cerita' },
   { id: 'kontak', label: 'Kontak' },
 ];
@@ -21,7 +21,7 @@ const links = [
       <span class="brand-name"><span class="long">{site.name}</span><span class="short">{site.shortName}</span></span>
     </a>
     <nav class="nav-links" aria-label="Utama">
-      {links.map((l) => <a href={`${base}#${l.id}`} data-spy={l.id}>{l.label}</a>)}
+      {links.map((l) => <a href={`${base}#${l.id}`} data-spy={l.id} data-spy-also={l.also}>{l.label}</a>)}
     </nav>
     <a class="btn btn-solid nav-cta" href={`${base}#cara-pesan`}>Pesan sekarang</a>
     <button class="nav-toggle" type="button" popovertarget="nav-pop" aria-label="Buka navigasi" aria-expanded="false" aria-controls="nav-pop">
@@ -31,7 +31,7 @@ const links = [
   <div id="nav-pop" class="nav-pop" popover>
     <nav aria-label="Navigasi seluler">
       <ul>
-        {links.map((l) => <li><a href={`${base}#${l.id}`} data-spy={l.id}>{l.label}</a></li>)}
+        {links.map((l) => <li><a href={`${base}#${l.id}`} data-spy={l.id} data-spy-also={l.also}>{l.label}</a></li>)}
         <li><a class="btn btn-solid" href={`${base}#cara-pesan`}>Pesan sekarang</a></li>
       </ul>
     </nav>
