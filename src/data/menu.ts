@@ -54,6 +54,7 @@ export interface MenuItem {
 }
 
 // Harga gerai: Pempek_Asli_Wong_Kito/data/pricing/menu_offline_prices.csv (kolom harga_offline).
+// Cireng satuan 1.500 belum ada di CSV offline (keputusan Hafidz 28 Nov; paket 7.000 ada di CSV).
 // Paketan Gajian dan Frozen Kapal Selam ada di docs/business/keputusan_harga_2026-11-28.md (belum di CSV offline).
 // Deskripsi hanya jumlah dan jenis pempek dalam paket (dari nama menu di CSV), tanpa bahan atau isi kuah.
 export const menu: MenuItem[] = [
@@ -77,8 +78,10 @@ export const menu: MenuItem[] = [
   { name: 'Kapal Selam Medium', desc: 'Pempek satuan', price: 5000, unit: 'biji', image: kapalSelamMedium, cats: ['satuan'] },
   { name: 'Pempek Pistel', desc: 'Pempek satuan', price: 1500, unit: 'biji', image: pistel, cats: ['satuan'] },
   { name: 'Pempek Keriting', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: pempekKeriting, cats: ['satuan'] },
-  { name: 'Paket Cireng Ayam Suwir', desc: 'Cireng isi ayam suwir', price: 7000, image: cirengAyam, cats: ['cireng'] },
-  { name: 'Paket Cireng Keju', desc: 'Cireng isi keju', price: 7000, image: cirengKeju, cats: ['cireng'] },
+  { name: 'Cireng Ayam Suwir', desc: 'Cireng satuan', price: 1500, unit: 'biji', image: cirengAyam, cats: ['cireng'] },
+  { name: 'Cireng Keju', desc: 'Cireng satuan', price: 1500, unit: 'biji', image: cirengKeju, cats: ['cireng'] },
+  { name: 'Paket Cireng Ayam Suwir', desc: 'Isi 5 cireng ayam suwir', price: 7000, image: cirengAyam, cats: ['cireng'] },
+  { name: 'Paket Cireng Keju', desc: 'Isi 5 cireng keju', price: 7000, image: cirengKeju, cats: ['cireng'] },
   { name: 'Frozen Kecil isi 5', isi: 5, desc: '2 lenjer, telur kecil, adaan, dan kulit, sudah termasuk cuko', price: 19000, image: frozenKecil5, cats: ['frozen'] },
   { name: 'Frozen Kecil isi 10', isi: 10, desc: '3 lenjer, 3 telur kecil, 2 adaan, dan 2 kulit, sudah termasuk cuko', price: 38500, image: frozenKecil10, cats: ['frozen'] },
   { name: 'Frozen Kecil isi 20', isi: 20, desc: '6 lenjer, 6 telur kecil, 4 adaan, dan 4 kulit, sudah termasuk cuko', price: 77500, image: frozenKecil20, cats: ['frozen'] },
