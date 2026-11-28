@@ -15,10 +15,15 @@ import kapalSelamMedium from '../assets/menu/kapal-selam-medium.jpg';
 import kulit from '../assets/menu/kulit.jpg';
 import lenjer from '../assets/menu/lenjer.jpg';
 import modelTahu from '../assets/menu/model-tahu.jpg';
+import paketAmpera from '../assets/menu/paket-ampera.jpg';
+import paketCinde from '../assets/menu/paket-cinde.jpg';
+import paketCinde2 from '../assets/menu/paket-cinde-2.jpg';
+import paketDuo from '../assets/menu/paket-duo.jpg';
 import paketEmpat from '../assets/menu/paket-empat.jpg';
 import paketIlir from '../assets/menu/paket-ilir.jpg';
 import paketLamo from '../assets/menu/paket-lamo.jpg';
 import paketLimo from '../assets/menu/paket-limo.jpg';
+import paketMonpera from '../assets/menu/paket-monpera.jpg';
 import paketMusi from '../assets/menu/paket-musi.jpg';
 import paketanGajian from '../assets/menu/paketan-gajian.jpg';
 import paketSikok from '../assets/menu/paket-sikok.jpg';
@@ -67,10 +72,15 @@ export const menu: MenuItem[] = [
   { name: 'Paketan Gajian', isi: 9, desc: '3 lenjer, 2 telur kecil, 2 adaan, dan 2 kulit', price: 31000, image: paketanGajian, cats: ['paket'] },
   { name: 'Paket Sikok', isi: 4, desc: 'Lenjer, kapal selam medium, kulit, dan adaan', price: 15000, image: paketSikok, cats: ['paket'] },
   { name: 'Paket Tigo', isi: 4, desc: 'Lenjer, telur kecil, kulit, dan adaan', price: 13500, image: paketTigo, cats: ['paket'] },
+  { name: 'Paket Duo', isi: 3, desc: 'Lenjer dan 2 telur kecil', price: 10000, image: paketDuo, cats: ['paket'] },
   { name: 'Paket Empat', isi: 5, desc: '2 lenjer dan 3 telur kecil', price: 17000, image: paketEmpat, cats: ['paket'] },
   { name: 'Paket Musi', isi: 5, desc: '5 telur kecil', price: 17000, image: paketMusi, cats: ['paket'] },
   { name: 'Paket Ulu', isi: 5, desc: '5 adaan', price: 17000, image: paketUlu, cats: ['paket'] },
   { name: 'Paket Ilir', isi: 5, desc: '5 kulit', price: 17000, image: paketIlir, cats: ['paket'] },
+  { name: 'Paket Ampera', isi: 5, desc: '5 lenjer', price: 17000, image: paketAmpera, cats: ['paket'] },
+  { name: 'Paket Monpera', isi: 5, desc: '5 pempek keriting', price: 17000, image: paketMonpera, cats: ['paket'] },
+  { name: 'Paket Cinde', isi: 2, desc: '2 kapal selam', price: 21500, image: paketCinde, cats: ['paket'] },
+  { name: 'Paket Cinde 2', isi: 2, desc: '2 kapal selam medium', price: 9500, image: paketCinde2, cats: ['paket'] },
   { name: 'Paket Lamo', isi: 5, desc: '5 pempek pistel', price: 7000, image: paketLamo, cats: ['paket'] },
   { name: 'Lenjer', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: lenjer, cats: ['satuan'] },
   { name: 'Telur Kecil', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: telokKecik, cats: ['satuan'] },
