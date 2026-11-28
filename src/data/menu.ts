@@ -31,7 +31,7 @@ import paketTekwanModelTahu from '../assets/menu/paket-tekwan-model-tahu.jpg';
 import paketTigo from '../assets/menu/paket-tigo.jpg';
 import paketUlu from '../assets/menu/paket-ulu.jpg';
 import pempekKeriting from '../assets/menu/pempek-keriting.jpg';
-import pistel from '../assets/menu/pistel.jpg';
+import pempekDos from '../assets/menu/pempek-dos.jpg';
 import tekwan from '../assets/menu/tekwan.jpg';
 import telokKecik from '../assets/menu/telok-kecik.jpg';
 
@@ -66,7 +66,7 @@ export interface MenuItem {
 // Deskripsi hanya jumlah dan jenis pempek dalam paket (dari nama menu di CSV), tanpa bahan atau isi kuah.
 export const menu: MenuItem[] = [
   { name: 'Tekwan', desc: 'Menu berkuah', price: 11000, image: tekwan, cats: ['andalan', 'berkuah'] },
-  { name: 'Paket Tekwan + Model Tahu', desc: 'Tekwan dan model tahu dalam satu paket', price: 22500, image: paketTekwanModelTahu, cats: ['andalan', 'paket'] },
+  { name: 'Paket Tekwan + Model Tahu', desc: '1 porsi tekwan dan 1 porsi model tahu', price: 22500, image: paketTekwanModelTahu, cats: ['andalan', 'paket'] },
   { name: 'Model Tahu', desc: 'Menu berkuah', price: 12000, image: modelTahu, cats: ['andalan', 'berkuah'] },
   { name: 'Paket Limo', isi: 7, desc: '3 lenjer, 2 telur kecil, adaan, dan kulit', price: 24000, image: paketLimo, cats: ['andalan', 'paket'] },
   { name: 'Paketan Gajian', isi: 9, desc: '3 lenjer, 2 telur kecil, 2 adaan, dan 2 kulit', price: 31000, image: paketanGajian, cats: ['paket'] },
@@ -81,19 +81,19 @@ export const menu: MenuItem[] = [
   { name: 'Paket Monpera', isi: 5, desc: '5 pempek keriting', price: 17000, image: paketMonpera, cats: ['paket'] },
   { name: 'Paket Cinde', isi: 2, desc: '2 kapal selam', price: 21500, image: paketCinde, cats: ['paket'] },
   { name: 'Paket Cinde 2', isi: 2, desc: '2 kapal selam medium', price: 9500, image: paketCinde2, cats: ['paket'] },
-  { name: 'Paket Lamo', isi: 5, desc: '5 pempek pistel', price: 7000, image: paketLamo, cats: ['paket'] },
+  { name: 'Paket Lamo', isi: 5, desc: '5 pempek dos isi pepaya', price: 7000, image: paketLamo, cats: ['paket'] },
   { name: 'Lenjer', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: lenjer, cats: ['satuan'] },
   { name: 'Telur Kecil', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: telokKecik, cats: ['satuan'] },
   { name: 'Adaan', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: adaan, cats: ['satuan'] },
   { name: 'Kulit', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: kulit, cats: ['satuan'] },
   { name: 'Kapal Selam', desc: 'Pempek satuan', price: 11000, unit: 'biji', image: kapalSelam, cats: ['satuan'] },
   { name: 'Kapal Selam Medium', desc: 'Pempek satuan', price: 5000, unit: 'biji', image: kapalSelamMedium, cats: ['satuan'] },
-  { name: 'Pempek Pistel (Dos)', desc: 'Pempek satuan', price: 1500, unit: 'biji', image: pistel, cats: ['satuan'] },
+  { name: 'Pempek Dos', desc: 'Pempek satuan isi pepaya', price: 1500, unit: 'biji', image: pempekDos, cats: ['satuan'] },
   { name: 'Pempek Keriting', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: pempekKeriting, cats: ['satuan'] },
   { name: 'Cireng Ayam Suwir', desc: 'Cireng satuan', price: 1500, unit: 'biji', image: cirengAyam, cats: ['cireng'] },
   { name: 'Cireng Keju', desc: 'Cireng satuan', price: 1500, unit: 'biji', image: cirengKeju, cats: ['cireng'] },
-  { name: 'Paket Cireng Ayam Suwir', desc: 'Isi 5 cireng ayam suwir', price: 7000, image: cirengAyam, cats: ['cireng'] },
-  { name: 'Paket Cireng Keju', desc: 'Isi 5 cireng keju', price: 7000, image: cirengKeju, cats: ['cireng'] },
+  { name: 'Paket Cireng Ayam Suwir', desc: 'Isi 5 cireng isi ayam suwir', price: 7000, image: cirengAyam, cats: ['cireng'] },
+  { name: 'Paket Cireng Keju', desc: 'Isi 5 cireng isi keju', price: 7000, image: cirengKeju, cats: ['cireng'] },
   { name: 'Frozen Kecil isi 5', isi: 5, desc: '2 lenjer, telur kecil, adaan, dan kulit, sudah termasuk cuko', price: 19000, image: frozenKecil5, cats: ['frozen'] },
   { name: 'Frozen Kecil isi 10', isi: 10, desc: '3 lenjer, 3 telur kecil, 2 adaan, dan 2 kulit, sudah termasuk cuko', price: 38500, image: frozenKecil10, cats: ['frozen'] },
   { name: 'Frozen Kecil isi 20', isi: 20, desc: '6 lenjer, 6 telur kecil, 4 adaan, dan 4 kulit, sudah termasuk cuko', price: 77500, image: frozenKecil20, cats: ['frozen'] },
