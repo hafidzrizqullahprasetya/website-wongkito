@@ -4,6 +4,9 @@ import cirengAyam from '../assets/menu/cireng-ayam-suwir.jpg';
 import cirengKeju from '../assets/menu/cireng-keju.jpg';
 import cukoBotol250 from '../assets/menu/cuko-250.jpg';
 import cukoBotol500 from '../assets/menu/cuko-500.jpg';
+import extraCuko from '../assets/menu/extra-cuko.jpg';
+import frozenKapalSelam2 from '../assets/menu/frozen-kapal-selam-2.jpg';
+import frozenKapalSelamMedium3 from '../assets/menu/frozen-kapal-selam-medium-3.jpg';
 import frozenKecil5 from '../assets/menu/frozen-kecil-5.jpg';
 import frozenKecil10 from '../assets/menu/frozen-kecil-10.jpg';
 import frozenKecil20 from '../assets/menu/frozen-kecil-20.jpg';
@@ -17,6 +20,7 @@ import paketIlir from '../assets/menu/paket-ilir.jpg';
 import paketLamo from '../assets/menu/paket-lamo.jpg';
 import paketLimo from '../assets/menu/paket-limo.jpg';
 import paketMusi from '../assets/menu/paket-musi.jpg';
+import paketanGajian from '../assets/menu/paketan-gajian.jpg';
 import paketSikok from '../assets/menu/paket-sikok.jpg';
 import paketTekwanModelTahu from '../assets/menu/paket-tekwan-model-tahu.jpg';
 import paketTigo from '../assets/menu/paket-tigo.jpg';
@@ -54,15 +58,13 @@ export interface MenuItem {
 }
 
 // Harga gerai: Pempek_Asli_Wong_Kito/data/pricing/menu_offline_prices.csv (kolom harga_offline).
-// Cireng satuan 1.500 belum ada di CSV offline (keputusan Hafidz 28 Nov; paket 7.000 ada di CSV).
-// Paketan Gajian dan Frozen Kapal Selam ada di docs/business/keputusan_harga_2026-11-28.md (belum di CSV offline).
 // Deskripsi hanya jumlah dan jenis pempek dalam paket (dari nama menu di CSV), tanpa bahan atau isi kuah.
 export const menu: MenuItem[] = [
   { name: 'Tekwan', desc: 'Menu berkuah', price: 11000, image: tekwan, cats: ['andalan', 'berkuah'] },
   { name: 'Paket Tekwan + Model Tahu', desc: 'Tekwan dan model tahu dalam satu paket', price: 22500, image: paketTekwanModelTahu, cats: ['andalan', 'paket'] },
   { name: 'Model Tahu', desc: 'Menu berkuah', price: 12000, image: modelTahu, cats: ['andalan', 'berkuah'] },
   { name: 'Paket Limo', isi: 7, desc: '3 lenjer, 2 telur kecil, adaan, dan kulit', price: 24000, image: paketLimo, cats: ['andalan', 'paket'] },
-  { name: 'Paketan Gajian', isi: 9, desc: '3 lenjer, 2 telur kecil, 2 adaan, dan 2 kulit', price: 31000, cats: ['paket'] },
+  { name: 'Paketan Gajian', isi: 9, desc: '3 lenjer, 2 telur kecil, 2 adaan, dan 2 kulit', price: 31000, image: paketanGajian, cats: ['paket'] },
   { name: 'Paket Sikok', isi: 4, desc: 'Lenjer, kapal selam medium, kulit, dan adaan', price: 15000, image: paketSikok, cats: ['paket'] },
   { name: 'Paket Tigo', isi: 4, desc: 'Lenjer, telur kecil, kulit, dan adaan', price: 13500, image: paketTigo, cats: ['paket'] },
   { name: 'Paket Empat', isi: 5, desc: '2 lenjer dan 3 telur kecil', price: 17000, image: paketEmpat, cats: ['paket'] },
@@ -85,9 +87,9 @@ export const menu: MenuItem[] = [
   { name: 'Frozen Kecil isi 5', isi: 5, desc: '2 lenjer, telur kecil, adaan, dan kulit, sudah termasuk cuko', price: 19000, image: frozenKecil5, cats: ['frozen'] },
   { name: 'Frozen Kecil isi 10', isi: 10, desc: '3 lenjer, 3 telur kecil, 2 adaan, dan 2 kulit, sudah termasuk cuko', price: 38500, image: frozenKecil10, cats: ['frozen'] },
   { name: 'Frozen Kecil isi 20', isi: 20, desc: '6 lenjer, 6 telur kecil, 4 adaan, dan 4 kulit, sudah termasuk cuko', price: 77500, image: frozenKecil20, cats: ['frozen'] },
-  { name: 'Frozen Kapal Selam Medium isi 3', isi: 3, desc: '3 kapal selam medium, sudah termasuk cuko', price: 16500, cats: ['frozen'] },
-  { name: 'Frozen Kapal Selam isi 2', isi: 2, desc: '2 kapal selam, sudah termasuk cuko', price: 23500, cats: ['frozen'] },
+  { name: 'Frozen Kapal Selam Medium isi 3', isi: 3, desc: '3 kapal selam medium, sudah termasuk cuko', price: 16500, image: frozenKapalSelamMedium3, cats: ['frozen'] },
+  { name: 'Frozen Kapal Selam isi 2', isi: 2, desc: '2 kapal selam, sudah termasuk cuko', price: 23500, image: frozenKapalSelam2, cats: ['frozen'] },
   { name: 'Cuko Botol 250 ml', desc: 'Cuko pempek dalam botol', price: 15000, image: cukoBotol250, cats: ['frozen'] },
   { name: 'Cuko Botol 500 ml', desc: 'Cuko pempek dalam botol', price: 28000, image: cukoBotol500, cats: ['frozen'] },
-  { name: 'Extra Cuko', desc: 'Tambahan cuko untuk pesanan pempek', price: 2500, cats: ['frozen'] },
+  { name: 'Extra Cuko', desc: 'Tambahan cuko untuk pesanan pempek', price: 2500, image: extraCuko, cats: ['frozen'] },
 ];
