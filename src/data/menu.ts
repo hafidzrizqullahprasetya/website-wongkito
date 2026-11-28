@@ -88,7 +88,7 @@ export const menu: MenuItem[] = [
   { name: 'Kulit', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: kulit, cats: ['satuan'] },
   { name: 'Kapal Selam', desc: 'Pempek satuan', price: 11000, unit: 'biji', image: kapalSelam, cats: ['satuan'] },
   { name: 'Kapal Selam Medium', desc: 'Pempek satuan', price: 5000, unit: 'biji', image: kapalSelamMedium, cats: ['satuan'] },
-  { name: 'Pempek Pistel', desc: 'Pempek satuan', price: 1500, unit: 'biji', image: pistel, cats: ['satuan'] },
+  { name: 'Pempek Pistel (Dos)', desc: 'Pempek satuan', price: 1500, unit: 'biji', image: pistel, cats: ['satuan'] },
   { name: 'Pempek Keriting', desc: 'Pempek satuan', price: 3500, unit: 'biji', image: pempekKeriting, cats: ['satuan'] },
   { name: 'Cireng Ayam Suwir', desc: 'Cireng satuan', price: 1500, unit: 'biji', image: cirengAyam, cats: ['cireng'] },
   { name: 'Cireng Keju', desc: 'Cireng satuan', price: 1500, unit: 'biji', image: cirengKeju, cats: ['cireng'] },
