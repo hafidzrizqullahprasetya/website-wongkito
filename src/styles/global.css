@@ -361,7 +361,7 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 .menu-head .mt { display: none; }
 .menu:has(#f-andalan:checked) .mt-andalan, .menu:has(#f-paket:checked) .mt-paket,
 .menu:has(#f-satuan:checked) .mt-satuan, .menu:has(#f-berkuah:checked) .mt-berkuah,
-.menu:has(#f-cireng:checked) .mt-cireng, .menu:has(#f-frozen:checked) .mt-frozen,
+.menu:has(#f-cireng:checked) .mt-cireng, .menu:has(#f-cuko:checked) .mt-cuko,
 .menu:has(#f-semua:checked) .mt-semua { display: inline; }
 @supports not selector(:has(*)) { .menu-head .mt-andalan { display: inline; } }
 .card p .isi { font-weight: 700; color: var(--tinta); }
@@ -463,7 +463,7 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
 .menu:has(#f-satuan:checked) .menu-grid > :not([data-cats~='satuan']),
 .menu:has(#f-berkuah:checked) .menu-grid > :not([data-cats~='berkuah']),
 .menu:has(#f-cireng:checked) .menu-grid > :not([data-cats~='cireng']),
-.menu:has(#f-frozen:checked) .menu-grid > :not([data-cats~='frozen']),
+.menu:has(#f-cuko:checked) .menu-grid > :not([data-cats~='cuko']),
 .menu:has(#f-semua:checked) .menu-grid > :not([data-cats~='semua']) { display: none; }
 @supports not selector(:has(*)) {
   .menu .menu-grid > :not([data-cats~='andalan']) { display: none; }
@@ -587,50 +587,6 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .label-card .sub { font-size: 1rem; }
   .label-rows > div { grid-template-columns: 160px 1fr; gap: 20px; }
   .label-rows dt { font-size: 1.25rem; }
-}
-
-/* ---------- Frozen ---------- */
-.frozen-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
-.frozen-head .t { display: grid; gap: 16px; }
-.frozen-head h2 { font-size: clamp(2.25rem, 1.6vw + 1.75rem, 3.5rem); line-height: 1.08; }
-.frozen-head h2 em { color: var(--maroon); }
-.frozen-head .lead { font-size: 1rem; }
-.frozen-cta-top { display: none; }
-.frozen-cta-bottom { width: 100%; margin-top: 24px; }
-.frozen-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 24px; }
-.frozen-photo { border-radius: 20px; overflow: hidden; aspect-ratio: 350 / 400; background: var(--tinta); }
-.frozen-photo img { width: 100%; height: 100%; object-fit: cover; }
-.frozen-info { display: grid; gap: 24px; }
-.kemasan { background: var(--putih); border: 1px solid var(--garis); border-radius: 20px; padding: 8px 20px; }
-.kemasan > div { border-bottom: 1px solid var(--garis); padding: 14px 0; display: grid; gap: 4px; }
-.kemasan > div:last-child { border-bottom: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
-.kemasan dt { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; color: var(--maroon); font-size: 1.125rem; line-height: 1.25; }
-.kemasan dd { font-size: 0.9375rem; line-height: 1.5; color: var(--tinta-70); }
-.kemasan .harga { font-family: var(--serif); font-weight: 600; letter-spacing: -0.02em; color: var(--tinta); font-size: 1.5rem; }
-.masak { background: var(--maroon); color: var(--krem); border-radius: 20px; padding: 24px 20px; }
-.masak h3 { font-size: 1.375rem; line-height: 1.25; margin-bottom: 20px; }
-.masak ol { display: grid; gap: 20px; }
-.masak li { display: grid; grid-template-columns: 24px 1fr; gap: 14px; }
-.masak .n { font-family: var(--serif); font-style: italic; font-weight: 600; color: var(--emas); font-size: 1.75rem; line-height: 1; }
-.masak p { font-size: 0.9375rem; line-height: 1.5; color: var(--di-maroon-2); }
-@media (min-width: 1100px) {
-  .frozen-head { grid-template-columns: minmax(0, 760px) auto; justify-content: space-between; align-items: end; gap: 24px; }
-  .frozen-head .eyebrow { margin-bottom: 0; }
-  .frozen-head .lead { font-size: 1.0625rem; }
-  .frozen-cta-top { display: inline-flex; }
-  .frozen-cta-bottom { display: none; }
-  .frozen-body { grid-template-columns: minmax(0, 520fr) minmax(0, 736fr); margin-top: 56px; align-items: start; }
-  .frozen-photo { aspect-ratio: 520 / 695; }
-  .kemasan { padding: 12px 32px; }
-  .kemasan > div { grid-template-columns: 170px 1fr; gap: 20px; padding: 18px 0; }
-  .kemasan > div:last-child { display: grid; align-items: center; gap: 20px; }
-  .kemasan dt { font-size: 1.25rem; }
-  .kemasan .harga { font-size: 1.75rem; }
-  .masak { padding: 32px; }
-  .masak h3 { font-size: 1.625rem; margin-bottom: 24px; }
-  .masak ol { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .masak li { display: block; border-top: 1px solid rgb(255 248 238 / .25); padding-top: 16px; }
-  .masak .n { display: block; font-size: 2.25rem; line-height: 1.2; margin-bottom: 8px; }
 }
 
 /* ---------- Kata pembeli ---------- */
@@ -950,7 +906,6 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .cara .photo { aspect-ratio: 16 / 7; }
   .cuko-photo { height: auto; aspect-ratio: 5 / 4; }
   .cuko-photo img { object-position: 50% 20%; }
-  .frozen-photo { aspect-ratio: 16 / 10; }
   .kolase .big { aspect-ratio: 16 / 10; }
   .banner .photo { aspect-ratio: 16 / 8; }
 }
@@ -986,7 +941,7 @@ h1 em, h2 em, h3 em, .serif em { font-style: italic; }
   .nav-toggle { width: 44px; height: 44px; }
   .nav-pop { max-height: calc(100svh - var(--nav-h) - 16px); overflow-y: auto; }
   /* Foto dekoratif tidak lebih tinggi dari layar (subjeknya di tengah, aman di-crop). */
-  .cara .photo, .frozen-photo, .kolase .big, .banner .photo { aspect-ratio: auto; height: min(62svh, 320px); }
+  .cara .photo, .kolase .big, .banner .photo { aspect-ratio: auto; height: min(62svh, 320px); }
 }
 
 /* ---------- Landscape pendek (mis. 844x390): teks di samping foto ---------- */

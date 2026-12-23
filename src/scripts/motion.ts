@@ -60,10 +60,7 @@ function navSpy() {
   addEventListener('scroll', onScroll, { passive: true });
 
   const links = nav.querySelectorAll<HTMLAnchorElement>('[data-spy]');
-  // Seksi tambahan yang ikut menyalakan link yang sama (mis. #acara -> "Frozen & Acara").
-  const alias: Record<string, string> = {};
-  links.forEach((a) => a.dataset.spyAlso && (alias[a.dataset.spyAlso] = a.dataset.spy!));
-  const ids = [...new Set([...links].map((a) => a.dataset.spy!)), ...Object.keys(alias)];
+  const ids = [...new Set([...links].map((a) => a.dataset.spy!))];
   const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
   if (!sections.length) return;
   const setActive = (id: string | null) =>
@@ -78,7 +75,7 @@ function navSpy() {
     (entries) => {
       for (const e of entries) e.isIntersecting ? visible.add(e.target.id) : visible.delete(e.target.id);
       const id = ids.find((i) => visible.has(i)) ?? null;
-      setActive(id && (alias[id] ?? id));
+      setActive(id);
     },
     { rootMargin: '-40% 0px -55% 0px' },
   );

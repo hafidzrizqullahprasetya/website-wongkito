@@ -7,11 +7,11 @@ import { categories, menu, type Category } from '../data/menu';
 
 const title = `Menu dan harga pempek di Maguwoharjo, Sleman · ${site.name}`;
 const description =
-  `Daftar ${menu.length} menu Pempek Asli Wong Kito dan harganya: paket pempek, pempek satuan, tekwan, model tahu, cireng, pempek frozen, dan cuko. Pesan via WhatsApp, Maguwoharjo, Sleman.`;
+  `Daftar ${menu.length} menu Pempek Asli Wong Kito dan harganya: paket pempek, pempek satuan, tekwan, model tahu, cireng, dan cuko. Pesan via WhatsApp, Maguwoharjo, Sleman.`;
 
 const fmt = ['avif', 'webp'] as const;
 // Tiap menu masuk ke satu kelompok saja: kategori pertamanya selain Andalan.
-const groupIds: Category[] = ['paket', 'satuan', 'berkuah', 'cireng', 'frozen'];
+const groupIds: Category[] = ['paket', 'satuan', 'berkuah', 'cireng', 'cuko'];
 const groups = groupIds.map((id) => ({
   id,
   label: categories.find((c) => c.id === id)!.label,
@@ -81,7 +81,7 @@ const menuLd = {
       ))}
 
       <div class="menu-page-foot">
-        <p>Lebih suka lewat aplikasi? Kami juga ada di ShopeeFood dan GoFood. Frozen dengan jumlah bebas bisa dipesan lewat WhatsApp. Untuk stok di rumah, lihat <a href="/#frozen">pempek frozen</a>; untuk arisan atau rapat kantor, lihat <a href="/#acara">tampah acara</a>.</p>
+        <p>Lebih suka lewat aplikasi? Kami juga ada di ShopeeFood dan GoFood. Untuk arisan atau rapat kantor, lihat <a href="/#acara">tampah acara</a>.</p>
         <div class="btns">
           <a class="btn btn-solid" href={site.links.shopeeFood} rel="noopener" target="_blank">Buka ShopeeFood</a>
           <a class="btn btn-solid" href={site.links.goFood} rel="noopener" target="_blank">Buka GoFood</a>

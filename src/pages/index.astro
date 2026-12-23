@@ -9,17 +9,17 @@ import { categories, menu } from '../data/menu';
 import heroPlate from '../assets/photos/hero-paket-sikok.png';
 import halal from '../assets/brand/logo-halal.png';
 import sikokPhoto from '../assets/photos/menu-paket-sikok.png';
-import caraPhoto from '../assets/photos/cara-pesan-frozen.jpg';
 import cukoPhoto from '../assets/photos/cuko-pempek.jpg';
-import frozenPhoto from '../assets/photos/frozen.jpg';
 import ruriPhoto from '../assets/photos/bu-ruri.jpg';
 import tekwanPhoto from '../assets/photos/cerita-tekwan.jpg';
 import tampahSmall from '../assets/photos/cerita-tampah.jpg';
 import tampahPhoto from '../assets/photos/tampah-acara.jpg';
 
+const sikok = menu.find((item) => item.name === 'Paket Sikok')!;
+const sikokDesc = sikok.desc.charAt(0).toUpperCase() + sikok.desc.slice(1);
 const title = `${site.name} · Pempek di Maguwoharjo, Sleman`;
 const description =
-  'Pempek ikan tenggiri dan cuko pedas manis dari dapur kami di Maguwoharjo, Sleman, Jogja. Ada pempek frozen. Pesan via ShopeeFood, GoFood, atau WhatsApp.';
+  'Pempek ikan tenggiri dan cuko pedas manis dari dapur kami di Maguwoharjo, Sleman, Jogja. Pesan via ShopeeFood, GoFood, atau WhatsApp.';
 
 const pita = 'Pempek Palembang   ·   Ikan tenggiri   ·   Cuko pempek   ·   Tanpa pengawet   ·   ';
 const fmt = ['avif', 'webp'] as const;
@@ -36,7 +36,7 @@ const fmt = ['avif', 'webp'] as const;
             <a class="btn btn-solid btn-lg" href={site.links.shopeeFood} rel="noopener" target="_blank"><span><span class="lg-only">Pesan di </span>ShopeeFood</span></a>
             <a class="btn btn-solid btn-lg" href={site.links.goFood} rel="noopener" target="_blank"><span><span class="lg-only">Pesan di </span>GoFood</span></a>
           </div>
-          <a class="btn btn-line btn-lg" href={waLink(waText.frozen)} rel="noopener" target="_blank">Pesan frozen via WhatsApp</a>
+          <a class="btn btn-line btn-lg" href={waLink(waText.pesan)} rel="noopener" target="_blank">Pesan via WhatsApp</a>
         </div>
         <ul class="facts">
           <li class="fact"><strong><span aria-hidden="true">★ </span><span aria-hidden="true" data-count="4.8">4,8</span><span class="sr-only">Rating 4,8</span></strong><span>127 penilaian di ShopeeFood</span></li>
@@ -60,7 +60,7 @@ const fmt = ['avif', 'webp'] as const;
           formats={fmt}
           widths={[380, 560, 660, 760, 960, 1080, 1280]}
           sizes="(min-width: 1100px) 640px, (min-width: 768px) 88vw, calc(100vw - 40px)"
-          alt="Paket Sikok di piring hijau motif daun: lenjer, kapal selam medium, kulit, dan adaan disiram cuko"
+          alt="Pempek di piring hijau disiram cuko"
           loading="eager"
           fetchpriority="high"
         />
@@ -101,14 +101,14 @@ const fmt = ['avif', 'webp'] as const;
       <ul class="menu-grid stagger">
         <li class="featured" data-cats="andalan" style="--i:0">
           <div class="photo">
-            <Picture src={sikokPhoto} formats={fmt} fallbackFormat="webp" widths={[320, 480, 600, 706]} sizes="(min-width: 1100px) 353px, (min-width: 640px) 60vw, calc(100vw - 80px)" alt="Paket Sikok: lenjer, kapal selam medium, kulit, dan adaan di piring hijau" />
+            <Picture src={sikokPhoto} formats={fmt} fallbackFormat="webp" widths={[320, 480, 600, 706]} sizes="(min-width: 1100px) 353px, (min-width: 640px) 60vw, calc(100vw - 80px)" alt="Paket Sikok di piring hijau" />
           </div>
           <div>
             <h3>Paket Sikok</h3>
-            <p>Lenjer, kapal selam medium, kulit, dan adaan. Empat pempek, cukup untuk satu orang.</p>
+            <p>{sikokDesc}. Empat pempek untuk satu orang.</p>
           </div>
           <div class="row">
-            <span class="price">Rp15.000</span>
+            <span class="price">{rupiah(sikok.price)}</span>
             <a class="btn btn-gold" href={waLink(waText.item('Paket Sikok'))} rel="noopener" target="_blank" aria-label="Pesan Paket Sikok lewat WhatsApp">+ Pesan</a>
           </div>
         </li>
@@ -140,10 +140,10 @@ const fmt = ['avif', 'webp'] as const;
   <section class="cara on-dark shift-dark" id="cara-pesan" aria-labelledby="cara-title">
     <div class="wrap cara-grid">
       <div class="intro reveal">
-        <h2 id="cara-title">Makan sekarang, atau stok di rumah?</h2>
+        <h2 id="cara-title">Mau pesan lewat mana?</h2>
         <p>Empat cara pesan pempek kami. Pilih yang paling pas.</p>
         <div class="photo parallax">
-          <Picture src={caraPhoto} formats={fmt} widths={[360, 400, 560, 768]} sizes="(min-width: 1440px) 384px, (min-width: 1100px) 27vw, calc(108vw - 40px)" alt="Pempek frozen dalam kemasan vacuum" />
+          <Picture src={tekwanPhoto} formats={fmt} widths={[360, 400, 560, 768]} sizes="(min-width: 1440px) 384px, (min-width: 1100px) 27vw, calc(108vw - 40px)" alt="Semangkuk tekwan" />
         </div>
       </div>
       <ol class="opsi-grid stagger">
@@ -153,11 +153,10 @@ const fmt = ['avif', 'webp'] as const;
             <span class="opsi-num" aria-hidden="true">01</span>
           </div>
           <h3>Makan sekarang</h3>
-          <p>Pesan lewat ShopeeFood atau GoFood, atau chat WhatsApp untuk diantar atau ambil di dapur.</p>
+          <p>Pesan lewat ShopeeFood atau GoFood untuk diantar ke alamatmu.</p>
           <div class="btns">
             <a class="btn btn-solid btn-sm" href={site.links.shopeeFood} rel="noopener" target="_blank">Buka ShopeeFood</a>
             <a class="btn btn-solid btn-sm" href={site.links.goFood} rel="noopener" target="_blank">Buka GoFood</a>
-            <a class="btn btn-line btn-sm" href={waLink(waText.pesan)} rel="noopener" target="_blank" aria-label="Chat WhatsApp untuk pesan diantar atau ambil di dapur">Chat WhatsApp</a>
           </div>
         </li>
         <li class="opsi" style="--i:1">
@@ -165,10 +164,10 @@ const fmt = ['avif', 'webp'] as const;
             <span class="opsi-icons"><Icon name="whatsapp" /></span>
             <span class="opsi-num" aria-hidden="true">02</span>
           </div>
-          <h3>Stok frozen</h3>
-          <p>Pempek vacuum dengan cuko. Simpan di freezer, goreng kapan saja.</p>
+          <h3>Ambil di dapur</h3>
+          <p>Kirim pilihan menu dan jam pengambilan lewat WhatsApp.</p>
           <div class="btns">
-            <a class="btn btn-cream-line btn-sm" href={waLink(waText.frozen)} rel="noopener" target="_blank" aria-label="Chat WhatsApp untuk pesan stok frozen">Chat WhatsApp</a>
+            <a class="btn btn-cream-line btn-sm" href={waLink(waText.pesan)} rel="noopener" target="_blank" aria-label="Pesan untuk diambil di dapur">Chat WhatsApp</a>
           </div>
         </li>
         <li class="opsi" style="--i:2">
@@ -218,43 +217,6 @@ const fmt = ['avif', 'webp'] as const;
     </div>
   </section>
 
-  <!-- Frozen -->
-  <section class="sec frozen" id="frozen" aria-labelledby="frozen-title">
-    <div class="wrap">
-      <div class="frozen-head reveal">
-        <div class="t">
-          <p class="eyebrow">Pempek frozen</p>
-          <h2 id="frozen-title">Stok di freezer, <em>goreng kapan saja</em></h2>
-          <p class="lead">Pempek kami dikemas vacuum, cukonya dikemas terpisah. Cocok untuk stok di rumah, <span class="nowrap">oleh-oleh</span>, atau dikirim ke keluarga di luar kota.</p>
-        </div>
-        <a class="btn btn-solid btn-lg frozen-cta-top" href={waLink(waText.frozen)} rel="noopener" target="_blank">Pesan frozen via WhatsApp</a>
-      </div>
-      <div class="frozen-body">
-        <div class="frozen-photo parallax reveal">
-          <Picture src={frozenPhoto} formats={fmt} widths={[360, 560, 800, 1040]} sizes="(min-width: 1100px) 562px, calc(108vw - 40px)" alt="Pempek frozen dalam kemasan vacuum, cuko botol, dan pempek goreng di piring hijau" />
-        </div>
-        <div class="frozen-info">
-          <dl class="kemasan reveal">
-            <div><dt>Isi kemasan</dt><dd>Pempek kecil isi 5, 10, atau 20, sudah termasuk cuko. Isi 10: 3 lenjer, 3 telur kecil, 2 adaan, 2 kulit (± 450 g). Ada juga Kapal Selam Medium isi 3 dan Kapal Selam isi 2. Jumlah bebas bisa dipesan lewat WhatsApp.</dd></div>
-            <div><dt>Tahan simpan</dt><dd>3 bulan di freezer, 3 hari di kulkas setelah dicairkan. Cuko tahan 2 minggu di kulkas.</dd></div>
-            <div><dt>Kirim di Jogja</dt><dd>GoSend atau GrabExpress dari dapur kami. Pesan sebelum 15.00, sampai hari itu juga.</dd></div>
-            <div><dt>Luar kota</dt><dd>Paxel atau JNE YES, dikemas styrofoam dan ice gel, untuk Pulau Jawa dan Bali. Pesan sebelum 11.00, dikirim hari itu. Ongkir dihitung di WhatsApp.</dd></div>
-            <div><dt>Harga</dt><dd class="harga">Mulai Rp16.500</dd></div>
-          </dl>
-          <div class="masak reveal on-dark">
-            <h3>Cara masak dari beku</h3>
-            <ol>
-              <li><span class="n" aria-hidden="true">1</span><p>Keluarkan dari freezer, diamkan 15 menit di suhu ruang.</p></li>
-              <li><span class="n" aria-hidden="true">2</span><p>Goreng di minyak panas, api sedang, 3 sampai 5 menit sampai mengembang.</p></li>
-              <li><span class="n" aria-hidden="true">3</span><p>Potong, lalu siram cuko yang sudah dihangatkan.</p></li>
-            </ol>
-          </div>
-        </div>
-      </div>
-      <a class="btn btn-solid btn-lg frozen-cta-bottom" href={waLink(waText.frozen)} rel="noopener" target="_blank">Pesan frozen via WhatsApp</a>
-    </div>
-  </section>
-
   <!-- Acara -->
   <section class="acara" id="acara" aria-labelledby="acara-title">
     <div class="wrap">
@@ -265,7 +227,7 @@ const fmt = ['avif', 'webp'] as const;
           <a class="btn btn-gold btn-lg" href={waLink(waText.acara)} rel="noopener" target="_blank"><span class="long">Tanya paket acara di WhatsApp</span><span class="short">Tanya paket acara</span></a>
         </div>
         <div class="photo slow-zoom">
-          <Picture src={tampahPhoto} formats={fmt} widths={[360, 560, 840, 1126]} sizes="(min-width: 900px) 42vw, calc(105vw - 40px)" alt="Tampah pempek lengkap dengan lenjer, telur kecil, adaan, kulit, dan semangkuk cuko" />
+          <Picture src={tampahPhoto} formats={fmt} widths={[360, 560, 840, 1126]} sizes="(min-width: 900px) 42vw, calc(105vw - 40px)" alt="Tampah pempek lengkap dengan lenjer, telok, adaan, kulit, dan semangkuk cuko" />
         </div>
       </div>
     </div>
@@ -336,7 +298,7 @@ const fmt = ['avif', 'webp'] as const;
         </details>
         <details>
           <summary>Paket Sikok isinya apa saja?</summary>
-          <p>Lenjer, kapal selam medium, kulit, dan adaan. Empat pempek, cukup untuk satu orang.</p>
+          <p>{sikokDesc}. Empat pempek untuk satu orang.</p>
         </details>
         <details>
           <summary>Apakah pempeknya halal?</summary>
