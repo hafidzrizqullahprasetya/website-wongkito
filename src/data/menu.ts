@@ -59,7 +59,7 @@ export const menu: MenuItem[] = [
   { name: 'Tekwan', desc: 'Menu berkuah', price: 13000, image: tekwan, cats: ['andalan', 'berkuah'] },
   { name: 'Paket Tekwan + Model Tahu', desc: '1 porsi tekwan dan 1 porsi model tahu', price: 26000, image: paketTekwanModelTahu, cats: ['andalan', 'paket'] },
   { name: 'Model Tahu', desc: 'Menu berkuah', price: 14000, image: modelTahu, cats: ['andalan', 'berkuah'] },
-  { name: 'Paketan Gajian', isi: 9, desc: '3 lenjer, 2 telok, 2 adaan, dan 2 kulit', price: 45000, image: paketanGajian, cats: ['andalan', 'paket'] },
+  { name: 'Paketan Gajian', isi: 9, desc: '3 lenjer, 2 telok, 2 adaan, dan 2 kulit', price: 44000, image: paketanGajian, cats: ['andalan', 'paket'] },
   { name: 'Paket Sikok', isi: 4, desc: '1 lenjer, 1 telok, 1 adaan, dan 1 kulit', price: 19000, image: paketSikok, cats: ['paket'] },
   { name: 'Paket Tigo', isi: 3, desc: '1 lenjer dan 2 telok', price: 17000, image: paketTigo, cats: ['paket'] },
   { name: 'Paket Duo', isi: 5, desc: '3 lenjer dan 2 telok', price: 29000, image: paketDuo, cats: ['paket'] },
